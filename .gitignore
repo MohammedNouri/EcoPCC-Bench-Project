@@ -24,3 +24,12 @@ results*/raw/logs/
 results_raw/
 third_party/
 tools/
+/ecopcc-bench/
+*.zip
+results*/raw/work/
+results*/raw/logs/
+*.yuv
+*.bak
+*.bak2
+*.log
+*.txt

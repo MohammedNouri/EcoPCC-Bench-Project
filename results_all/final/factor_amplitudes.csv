@@ -1,0 +1,18 @@
+facteur,codec,amplitude,nature
+point de fonctionnement (meme contenu),draco,1.2445650735112728,observation
+contenu (meme rang de point),draco,8.783063476681253,observation
+point de fonctionnement (meme contenu),gpcc,4.296174614201481,observation
+contenu (meme rang de point),gpcc,7.501619243560693,observation
+point de fonctionnement (meme contenu),vpcc,1.3218709034910507,observation
+contenu (meme rang de point),vpcc,3.0036119493204056,observation
+"nombre de points (x4, sous-echantillon aleatoire)",draco,4.368345471330392,controle (limite : change aussi la structure)
+"nombre de points (x4, sous-echantillon aleatoire)",gpcc,2.2269624854174883,controle (limite : change aussi la structure)
+"nombre de points (x4, sous-echantillon aleatoire)",vpcc,1.3086937089304247,controle (limite : change aussi la structure)
+frequence (energie brute),draco,1.9839184770512877,controle
+frequence (energie brute),gpcc,2.110913612368309,controle
+frequence (energie brute),vpcc,2.099177419877397,controle
+threads (nbThread 1 a 8),vpcc,1.033678527724925,controle
+niveau -cl (0 a 7),draco,2.429274062555251,controle
+"codec (a D1 egal, niveau moyen)",draco/gpcc,3.0269826037109957,observation (moyenne geometrique)
+"codec (a D1 egal, niveau moyen)",vpcc/gpcc,24.5662307955086,observation (moyenne geometrique)
+prediction temporelle (RA / AI),vpcc,2.1825525096749954,observation
