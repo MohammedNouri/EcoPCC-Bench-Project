@@ -1,0 +1,45 @@
+settings:
+  cpu_core: 2
+  threads: 1
+  timeout: 3600
+  cooldown_s: 3
+  frames: 16
+  reps:
+    vpcc_ra: 2
+    vpcc_ai: 1
+    vpcc_ld: 1
+    gpcc: 3
+    draco: 3
+sequences:
+  soldier:
+    src: data/bin/8iVFBv2/soldier/Ply/soldier_vox10_%04d.ply
+    norm: data/norm_dyn/soldier/soldier_vox10_%04d_n.ply
+    start: 536
+    vpcc_seq: soldier_vox10.cfg
+    gpcc_seq: soldier_vox10_0690
+    depth: 10
+  redandblack:
+    src: data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_%04d.ply
+    norm: data/norm_dyn/redandblack/redandblack_vox10_%04d_n.ply
+    start: 1450
+    vpcc_seq: redandblack_vox10.cfg
+    gpcc_seq: redandblack_vox10_1550
+    depth: 10
+codecs:
+  gpcc:
+    cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs
+experiments:
+- codec: vpcc_ra
+  sequences:
+  - soldier
+  - redandblack
+  rates:
+  - r2
+  - r4
+- codec: vpcc_ai
+  sequences:
+  - soldier
+  - redandblack
+  rates:
+  - r2
+  - r4

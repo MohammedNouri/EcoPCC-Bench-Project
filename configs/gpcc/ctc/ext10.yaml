@@ -1,0 +1,59 @@
+---
+categories:
+  lossy-geom-lossy-attrs:
+    sequences:
+      shiva_10: { enablePlanar: 1 }
+      facade_10: { enablePlanar: 1 }
+      arco_10: { enablePlanar: 1 }
+      unicorn_10: { enablePlanar: 1 }
+      house_10: { enablePlanar: 1 }
+sequences:
+  shiva_10:
+    src: shiva_10.ply
+    group: sparse
+    src-geometry-precision: 10
+    seq_lod:  12
+    has_colour: 1
+    bitdepth_colour: 8
+    pcerrorflags:
+     - resolution: 1023
+
+  facade_10:
+    src: facade_10.ply
+    group: dense
+    src-geometry-precision: 10
+    seq_lod:  12
+    has_colour: 1
+    bitdepth_colour: 8
+    pcerrorflags:
+     - resolution: 1023
+
+  arco_10:
+    src: arco_10.ply
+    group: sparse
+    src-geometry-precision: 10
+    seq_lod:  12
+    has_colour: 1
+    bitdepth_colour: 8
+    pcerrorflags:
+     - resolution: 1023
+
+  unicorn_10:
+    src: unicorn_10.ply
+    group: sparse
+    src-geometry-precision: 10
+    seq_lod:  12
+    has_colour: 1
+    bitdepth_colour: 8
+    pcerrorflags:
+     - resolution: 1023
+
+  house_10:
+    src: house_10.ply
+    group: dense
+    src-geometry-precision: 10
+    seq_lod:  12
+    has_colour: 1
+    bitdepth_colour: 8
+    pcerrorflags:
+     - resolution: 1023

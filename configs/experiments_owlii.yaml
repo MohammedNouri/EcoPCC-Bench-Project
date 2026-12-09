@@ -1,0 +1,22 @@
+settings: {reps: 3, idle_seconds: 5, cooldown_s: 3, cpu_core: 2, threads: 1, gpcc_dec_nowrite: false}
+contents:
+  basketball_11:
+    src: data/raw/owlii/basketball_player_vox11_00000200.ply
+    norm: data/raw/owlii/basketball_player_vox11_00000200.ply
+    gpcc_seq: basketball_player_vox11_00000200
+    depth: 11
+    vpcc: {seq_cfg: basketball_1f.cfg, frame: 0, path_tpl: data/raw/owlii/basketball_player_vox11_00000200.ply}
+  dancer_11:
+    src: data/raw/owlii/dancer_vox11_00000001.ply
+    norm: data/raw/owlii/dancer_vox11_00000001.ply
+    gpcc_seq: dancer_vox11_00000001
+    depth: 11
+    vpcc: {seq_cfg: dancer_1f.cfg, frame: 0, path_tpl: data/raw/owlii/dancer_vox11_00000001.ply}
+codecs:
+  gpcc: {cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs, rates: [r01, r02, r03, r04, r05, r06]}
+  vpcc: {condition: ctc-all-intra.cfg, rates: [r1, r2, r3, r4, r5]}
+  draco: {cl: 7, rates: [d0, d1, d2, d3, d4, d5]}
+experiments:
+  - {codec: gpcc, contents: [basketball_11, dancer_11]}
+  - {codec: draco, contents: [basketball_11, dancer_11]}
+  - {codec: vpcc, contents: [basketball_11, dancer_11]}

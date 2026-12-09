@@ -1,0 +1,11 @@
+settings: {reps: 5, idle_seconds: 5, cooldown_s: 3, cpu_core: 2, threads: 1, gpcc_dec_nowrite: false}
+contents:
+  soldier_0690: {src: data/bin/8iVFBv2/soldier/Ply/soldier_vox10_0690.ply, norm: data/bin/norm_src/soldier_vox10_0690_n.ply, gpcc_seq: soldier_vox10_0690, depth: 10, vpcc: {seq_cfg: soldier_1f.cfg, frame: 0, path_tpl: data/bin/8iVFBv2/soldier/Ply/soldier_vox10_0690.ply}}
+codecs:
+  gpcc: {cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs, rates: [r01, r02, r03, r04, r05, r06]}
+  vpcc: {condition: ctc-all-intra.cfg, rates: [r1, r2, r3, r4, r5]}
+  draco: {cl: 7, rates: [d0, d1, d2, d3, d4, d5]}
+experiments:
+  - {codec: gpcc, contents: [soldier_0690]}
+  - {codec: vpcc, contents: [soldier_0690]}
+  - {codec: draco, contents: [soldier_0690]}

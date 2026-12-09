@@ -1,0 +1,13 @@
+settings: {reps: 3, idle_seconds: 5, cooldown_s: 3, cpu_core: 2, threads: 1, gpcc_dec_nowrite: false}
+contents:
+  redandblack_1550:
+    src: data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_1550.ply
+    norm: data/norm_o3d/redandblack_vox10_1550_n.ply
+    gpcc_seq: redandblack_vox10_1550
+    depth: 10
+    vpcc: {seq_cfg: redandblack_1f.cfg, frame: 0, path_tpl: data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_1550.ply}
+codecs:
+  gpcc: {cfg_root: configs/gpcc/factorial, rates: [s0q0]}
+  vpcc: {condition: ctc-all-intra.cfg, rates: [g0a0, g0a1, g0a2, g1a0, g1a1, g1a2, g2a0, g2a1, g2a2]}
+experiments:
+  - {codec: vpcc, contents: [redandblack_1550]}

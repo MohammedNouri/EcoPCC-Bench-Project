@@ -1,0 +1,33 @@
+settings: {reps: 5, idle_seconds: 5, cooldown_s: 3, cpu_core: 2, threads: 1, gpcc_dec_nowrite: false}
+contents:
+  shiva_12:
+    src: data/bin/static/Shiva_00035_vox12.ply
+    norm: data/bin/static/Shiva_00035_vox12.ply
+    gpcc_seq: shiva_00035_vox12
+    vpcc: {seq_cfg: shiva_vox12.cfg, frame: 0, path_tpl: data/bin/static/Shiva_00035_vox12.ply}
+  facade_12:
+    src: data/bin/static/Facade_00009_vox12.ply
+    norm: data/bin/static/Facade_00009_vox12.ply
+    gpcc_seq: facade_00009_vox12
+  arco_12:
+    src: data/bin/static/Arco_Valentino_Dense_vox12.ply
+    norm: data/bin/static/Arco_Valentino_Dense_vox12.ply
+    gpcc_seq: arco_valentino_dense_vox12
+  unicorn_13:
+    src: data/bin/static/ULB_Unicorn_vox13_n.ply
+    norm: data/bin/static/ULB_Unicorn_vox13_n.ply
+    gpcc_seq: ulb_unicorn_vox13
+  house_12:
+    src: data/bin/static/House_without_roof_00057_vox12.ply
+    norm: data/bin/static/House_without_roof_00057_vox12.ply
+    gpcc_seq: house_without_roof_00057_vox12
+codecs:
+  gpcc:
+    cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs
+    rates: [r01, r02, r03, r04, r05, r06]
+  vpcc:
+    condition: ctc-all-intra.cfg
+    rates: [r1, r2, r3, r4, r5]
+experiments:
+  - {codec: gpcc, contents: [shiva_12, facade_12, arco_12, unicorn_13, house_12]}
+  - {codec: vpcc, contents: [shiva_12]}

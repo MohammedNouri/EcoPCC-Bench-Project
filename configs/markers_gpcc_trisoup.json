@@ -1,0 +1,6 @@
+[
+ {"name": "partition",       "regex": "Slice number"},
+ {"name": "boucle_trisoup",  "regex": "Loop on sampling"},
+ {"name": "couleur",         "regex": "positions bitstream size"},
+ {"name": "fin",             "regex": "colors bitstream size"}
+]

@@ -1,0 +1,28 @@
+settings:
+  reps: 5
+  idle_seconds: 5
+  cooldown_s: 3
+  cpu_core: 2
+  threads: 1
+  gpcc_dec_nowrite: false
+contents:
+  longdress_1300:
+    src: data/bin/8iVFBv2/longdress/Ply/longdress_vox10_1300.ply
+    norm: data/norm_o3d/longdress_vox10_1300_n.ply
+    gpcc_seq: longdress_vox10_1300
+    vpcc: {seq_cfg: longdress_vox10.cfg, frame: 1300, path_tpl: data/bin/8iVFBv2/longdress/Ply/longdress_vox10_%i.ply}
+  loot_1200:
+    src: data/bin/8iVFBv2/loot/Ply/loot_vox10_1200.ply
+    norm: data/norm_o3d/loot_vox10_1200_n.ply
+    gpcc_seq: loot_vox10_1200
+    vpcc: {seq_cfg: loot_vox10.cfg, frame: 1200, path_tpl: data/bin/8iVFBv2/loot/Ply/loot_vox10_%i.ply}
+codecs:
+  gpcc:
+    cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs
+    rates: [r01, r02, r03, r04, r05, r06]
+  vpcc:
+    condition: ctc-all-intra.cfg
+    rates: [r1, r2, r3, r4, r5]
+experiments:
+  - {codec: gpcc, contents: [longdress_1300, loot_1200]}
+  - {codec: vpcc, contents: [longdress_1300, loot_1200]}

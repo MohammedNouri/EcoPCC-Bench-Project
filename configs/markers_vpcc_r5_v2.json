@@ -1,0 +1,34 @@
+[
+ {
+  "name": "calcul_normales",
+  "regex": "Compressing 0 frames"
+ },
+ {
+  "name": "segmentation_initiale",
+  "regex": "Computing normals for original point cloud.*\\[done\\]"
+ },
+ {
+  "name": "patchs_emballage",
+  "regex": "Refining segmentation.*\\[done\\]"
+ },
+ {
+  "name": "video_occupation",
+  "regex": "Encode: video size = 640 x 672"
+ },
+ {
+  "name": "video_geometrie",
+  "regex": "geometry_1280x1344_8bit_p420\\.yuv"
+ },
+ {
+  "name": "preparation_texture",
+  "regex": "Attribute Coding starts"
+ },
+ {
+  "name": "video_texture",
+  "regex": "ctc-hm-attribute-ai\\.cfg"
+ },
+ {
+  "name": "post_traitement",
+  "regex": "attribute video\\s+->\\s*\\d+ B \\("
+ }
+]

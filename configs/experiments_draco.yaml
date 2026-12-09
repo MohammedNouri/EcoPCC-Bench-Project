@@ -1,0 +1,102 @@
+settings:
+  reps: 5
+  idle_seconds: 5
+  cooldown_s: 3
+  cpu_core: 2
+  threads: 1
+  gpcc_dec_nowrite: false
+contents:
+  longdress_1300:
+    src: data/bin/8iVFBv2/longdress/Ply/longdress_vox10_1300.ply
+    norm: data/norm_o3d/longdress_vox10_1300_n.ply
+    gpcc_seq: longdress_vox10_1300
+    depth: 10
+  loot_1200:
+    src: data/bin/8iVFBv2/loot/Ply/loot_vox10_1200.ply
+    norm: data/norm_o3d/loot_vox10_1200_n.ply
+    gpcc_seq: loot_vox10_1200
+    depth: 10
+  shiva_10:
+    src: data/bin/ext10/shiva_10.ply
+    norm: data/bin/ext10/shiva_10_n.ply
+    gpcc_seq: shiva_10
+    depth: 10
+  facade_10:
+    src: data/bin/ext10/facade_10.ply
+    norm: data/bin/ext10/facade_10_n.ply
+    gpcc_seq: facade_10
+    depth: 10
+  arco_10:
+    src: data/bin/ext10/arco_10.ply
+    norm: data/bin/ext10/arco_10_n.ply
+    gpcc_seq: arco_10
+    depth: 10
+  unicorn_10:
+    src: data/bin/ext10/unicorn_10.ply
+    norm: data/bin/ext10/unicorn_10_n.ply
+    gpcc_seq: unicorn_10
+    depth: 10
+  house_10:
+    src: data/bin/ext10/house_10.ply
+    norm: data/bin/ext10/house_10_n.ply
+    gpcc_seq: house_10
+    depth: 10
+  shiva_12:
+    src: data/bin/static/Shiva_00035_vox12.ply
+    norm: data/bin/static/Shiva_00035_vox12.ply
+    gpcc_seq: shiva_00035_vox12
+    depth: 12
+  facade_12:
+    src: data/bin/static/Facade_00009_vox12.ply
+    norm: data/bin/static/Facade_00009_vox12.ply
+    gpcc_seq: facade_00009_vox12
+    depth: 12
+  arco_12:
+    src: data/bin/static/Arco_Valentino_Dense_vox12.ply
+    norm: data/bin/static/Arco_Valentino_Dense_vox12.ply
+    gpcc_seq: arco_valentino_dense_vox12
+    depth: 12
+  unicorn_13:
+    src: data/bin/static/ULB_Unicorn_vox13_n.ply
+    norm: data/bin/static/ULB_Unicorn_vox13_n.ply
+    gpcc_seq: ulb_unicorn_vox13
+    depth: 13
+  house_12:
+    src: data/bin/static/House_without_roof_00057_vox12.ply
+    norm: data/bin/static/House_without_roof_00057_vox12.ply
+    gpcc_seq: house_without_roof_00057_vox12
+    depth: 12
+codecs:
+  gpcc:
+    cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs
+    rates:
+    - r01
+    - r02
+    - r03
+    - r04
+    - r05
+    - r06
+  draco:
+    cl: 7
+    rates:
+    - d0
+    - d1
+    - d2
+    - d3
+    - d4
+    - d5
+experiments:
+- codec: draco
+  contents:
+  - longdress_1300
+  - loot_1200
+  - shiva_10
+  - facade_10
+  - arco_10
+  - unicorn_10
+  - house_10
+  - shiva_12
+  - facade_12
+  - arco_12
+  - unicorn_13
+  - house_12

@@ -1,0 +1,16 @@
+settings: {reps: 5, idle_seconds: 5, cooldown_s: 3, cpu_core: 2, threads: 1, gpcc_dec_nowrite: false}
+contents:
+  redandblack_1550:
+    src: data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_1550.ply
+    norm: data/norm_o3d/redandblack_vox10_1550_n.ply
+    gpcc_seq: redandblack_vox10_1550
+    depth: 10
+    vpcc: {seq_cfg: redandblack_1f.cfg, frame: 0, path_tpl: data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_1550.ply}
+codecs:
+  gpcc: {cfg_root: configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs, rates: [r01, r02, r03, r04, r05, r06]}
+  vpcc: {condition: ctc-all-intra.cfg, rates: [r1, r3, r5], extra_cfgs: [eco/v_depth2.cfg]}
+  draco: {cl: 7, rates: [d0, d1, d2, d3, d4, d5]}
+experiments:
+  - {codec: gpcc, contents: [redandblack_1550]}
+  - {codec: draco, contents: [redandblack_1550]}
+  - {codec: vpcc, contents: [redandblack_1550]}

@@ -1,0 +1,12 @@
+# EcoPCC-Bench : versions et environnement (genere par src/make_docs.py)
+date : 2026-11-30T00:52:49+00:00
+systeme : Ubuntu 22.04.5 LTS | noyau 6.8.0-149-generic
+processeur : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz | 8 threads | 15Gi de RAM
+frequence : gouverneur performance | pilote intel_pstate
+python : Python 3.10.12 | matplotlib==3.10.9 numpy==2.2.6 open3d==0.20.0 pandas==2.3.3 plyfile==1.1.5 PyYAML==6.0.4 remotezip==0.12.6
+
+G-PCC (TMC13) : a3d15c5e73bae20fbe2ec79be60994038a66dc8d | MPEG PCC tmc3 version release-v23.0-rc2-0-ga3d15c5
+V-PCC (TMC2) : f891c019fea86e46bed367532248eb25e2c49503 | HM-16.20+SCM-8.8 avec patch _with_RDO | options : BITSTREAM_TRACE:BOOL=ON CMAKE_BUILD_TYPE:STRING=Release HM_VERSION:STRING=HM-16.20+SCM-8.8 USE_HDRTOOLS:BOOL=ON USE_V3C_CPP_CODER:BOOL=OFF
+pc_error (mpeg-pcc-dmetric) : bd6df59f7a6e1176706a88b3531c9be7f5db086f | PCC quality measurement software, version 0.14.2
+Draco : d6c1acf | d6c1acf366a9c8745e6f1e96d94c2ddcad279e21 | options : -cl 7, --skip NORMAL, -qp = profondeur - 4 + k
+depot EcoPCC-Bench : d20c2d5fba8127dc980eeac26de1526d361c739d

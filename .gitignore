@@ -1,23 +1,26 @@
+# Binaires et sources des codecs (compilés localement)
 # Données : jamais dans le dépôt (licences)
-data/
-*.ply
+# LaTeX
+# Mesures brutes volumineuses (publier à part, voir README)
+# Python
 *.bin
 *.drc
-*.mp4
 *.hevc
-# Binaires et sources des codecs (compilés localement)
-tools/
-build/
-# Python
-__pycache__/
+*.mp4
+*.ply
 *.pyc
-.venv/
 .ipynb_checkpoints/
-# LaTeX
+.venv/
+__pycache__/
+build/
+data/
+logs/
 paper/*.aux
 paper/*.log
 paper/*.out
-paper/*.toc
 paper/*.synctex.gz
-# Mesures brutes volumineuses (publier à part, voir README)
+paper/*.toc
+results*/raw/logs/
 results_raw/
+third_party/
+tools/

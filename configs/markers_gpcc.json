@@ -1,0 +1,5 @@
+[
+ {"name": "geometrie", "regex": "Slice number"},
+ {"name": "couleur",   "regex": "positions bitstream size"},
+ {"name": "fin",       "regex": "colors bitstream size"}
+]
