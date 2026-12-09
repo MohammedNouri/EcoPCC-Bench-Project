@@ -1,0 +1,10 @@
+0.050	Encoder options:
+0.050	  Compression level = 7
+0.050	  Positions: Quantization = 9 bits
+0.050	
+0.397	Encoded point cloud saved to /tmp/dr/full.drc (346 ms to encode).
+0.397	
+0.397	Encoded size = 1403681 bytes
+0.397	
+0.397	For better compression, increase the compression level up to '-cl 10' .
+0.397	

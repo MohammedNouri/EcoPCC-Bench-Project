@@ -1,0 +1,212 @@
+0.058	MPEG PCC tmc3 version release-v23.0-rc2-0-ga3d15c5
+0.065	+ Effective configuration parameters
+0.065	    mode                  : 0
+0.065	    firstFrameNum         : 0
+0.065	    frameCount            : 1
+0.065	    reconstructedDataPath : ""
+0.065	    uncompressedDataPath  : "/home/mohammed/ecopcc-bench/data/bin/8iVFBv2/redandblack/Ply/redandblack_vox10_1550.ply"
+0.065	    compressedStreamPath  : "/tmp/gpcc_mod/stream_tri.bin"
+0.065	    postRecolorPath       : ""
+0.065	    preInvScalePath       : ""
+0.065	    convertPlyColourspace : 1
+0.065	    outputBinaryPly       : 1
+0.065	    outputUnitLength      : 1
+0.065	    outputScaling         : 1 (External)
+0.065	    outputPrecisionBits   : -1
+0.065	    srcUnitLength             : 1
+0.065	    srcUnit                   : 0 (Dimensionless)
+0.065	    inputScale                : 1
+0.065	    codingScale               : 1
+0.065	    sequenceScale             : 1
+0.065	    positionQuantizationScale : 1
+0.065	    externalScale             : 1
+0.065	    sortInputByAzimuth               : 0
+0.065	    geometry_axis_order              : 1 (xyz)
+0.065	    autoSeqBbox                      : 1
+0.065	    seqOrigin                        : 0, 0, 0
+0.065	    seqSizeWhd                       : 0, 0, 0
+0.065	    mergeDuplicatedPoints            : 1
+0.065	    partitionMethod                  : 4 (UniformSquare)
+0.065	    safeTrisoupPartionning           : 1
+0.065	    partitionOctreeDepth             : 1
+0.065	    sliceMaxPointsTrisoup            : 1100000
+0.065	    sliceMaxPoints                   : 1000000
+0.065	    sliceMinPoints                   : 449000
+0.065	    tileSize                         : 0
+0.065	    cabac_bypass_stream_enabled_flag : 0
+0.065	    entropyContinuationEnabled       : 0
+0.065	    bypassBinCodingWithoutProbUpdate : 1
+0.065	    InterEntropyContinuationEnabled  : 0
+0.065	    disableAttributeCoding           : 0
+0.065	    enforceLevelLimits               : 1
+0.065	    geomTreeType                                : 0
+0.065	    qtbtEnabled                                 : 1
+0.065	    maxNumQtBtBeforeOt                          : 4
+0.065	    minQtbtSizeLog2                             : 0
+0.065	    numOctreeEntropyStreams                     : 0
+0.065	    bitwiseOccupancyCoding                      : 1
+0.065	    neighbourAvailBoundaryLog2                  : 7
+0.065	    inferredDirectCodingMode                    : 0
+0.065	    jointTwoPointIdcm                           : 1
+0.065	    adjacentChildContextualization              : 1
+0.065	    intra_pred_max_node_size_log2               : 6
+0.065	    planarEnabled                               : 0
+0.065	    octreeDepthPlanarEligibilityEnabled         : 1
+0.065	    octreePlanarDynamicOBUFEligibilityEnabled   : 1
+0.065	    multiplePlanarEnabled                       : 1
+0.065	    planarModeThreshold0                        : 77
+0.065	    planarModeThreshold1                        : 99
+0.065	    planarModeThreshold2                        : 113
+0.065	    planarModeIdcmUse                           : -1
+0.065	    trisoupNodeSizeLog2                         : 5
+0.065	    trisoup_sampling_value                      : 0
+0.065	    trisoupQuantizationBits                     : 2
+0.065	    trisoupCentroidResidualEnabled              : 1
+0.065	    trisoupHaloEnabled                          : 1
+0.065	    trisoupAdaptiveHaloEnabled                  : 1
+0.065	    trisoupFineRayTracingEnabled                : 0
+0.065	    trisoupImprovedEncoderEnabled               : 1
+0.065	    nodeUniqueDSE                               : 1
+0.065	    trisoupNonCubicNodeNearOriginSideEnabled    : 1
+0.065	    trisoupNonCubicNodeFarFromOriginSideEnabled : 1
+0.065	    trisoupFaceVertexEnabled                    : 1
+0.065	    positionQuantisationEnabled                 : 0
+0.065	    positionQuantisationMethod                  : 0 (Uniform)
+0.065	    positionQpMultiplierLog2                    : 0
+0.065	    positionBaseQp                              : 0
+0.065	    positionIdcmQp                              : 0
+0.065	    positionSliceQpOffset                       : 0
+0.065	    positionQuantisationOctreeSizeLog2          : -1
+0.065	    positionQuantisationOctreeDepth             : -1
+0.065	    positionBaseQpFreqLog2                      : 8
+0.065	    positionSliceQpFreqLog2                     : -8
+0.065	    angularEnabled                              : 0
+0.065	    interIDCMPredEnabled                        : 0
+0.065	    zCompensationEnabled                        : 0
+0.065	    secondaryResidualDisabled                   : 0
+0.065	    lidarHeadPosition                           : 0, 0, 0
+0.065	    numLasers                                   : 0
+0.065	    lasersTheta                                 : 
+0.065	    lasersZ                                     : 
+0.065	    lasersNumPhiPerTurn                         : 
+0.065	    planarBufferDisabled                        : 0
+0.065	    octreeAngularExtension                      : 1
+0.065	    predGeomAzimuthQuantization                 : 0
+0.065	    positionAzimuthScaleLog2                    : 5
+0.065	    positionAzimuthSpeed                        : 362
+0.065	    positionRadiusInvScaleLog2                  : 0
+0.065	    resRContextQphiThreshold                    : 0
+0.065	    resRContextQphiThresholdPresentFlag         : 0
+0.065	    disable_planar_IDCM_angluar                 : 0
+0.065	    interAzimScaleLog2                          : 1
+0.065	    randomAccessPeriod                          : 1
+0.065	    enableGroundPartition                       : 0
+0.065	    interPredictionEnabled                      : 0
+0.065	    biPredictionEnabled                         : 0
+0.065	    frameMergeEnabled                           : 0
+0.065	    predictionPeriod                            : 1
+0.065	    globalMotionEnabled                         : 0
+0.065	    resamplingEnabled                           : 0
+0.065	    motionVectorPath                            : ""
+0.065	    lpuType                                     : 0 (RoadObjClassfication)
+0.065	    globalMotionSrcType                         : 1 (InternalLMSGMSrc)
+0.065	    globalMotionBlockSize                       : 0, 0, 4096
+0.065	    globalMotionWindowSize                      : 512
+0.065	    deriveGMThreshold                           : 0
+0.065	    gmThresholdHistScale                        : 100
+0.065	    gmThresholdMinZ                             : -4000
+0.065	    gmThresholdMaxZ                             : -500
+0.065	    gmThresholdLeftScale                        : 1.5
+0.065	    gmThresholdRightScale                       : 1.5
+0.065	    use_cuboidal_regions_in_GM_estimation       : 0
+0.065	    predGeomSort                                : 1 (Morton)
+0.065	    predGeomAzimuthSortPrecision                : 0
+0.065	    predGeomTreePtsMax                          : 1100000
+0.065	    pointCountMetadata                          : 0
+0.065	    predGeomMaxPredIdx                          : 3
+0.065	    predGeomMaxPredIdxTested                    : -1
+0.065	    predGeomRadiusPredThreshold                 : 2048
+0.065	    recolourSearchRange                             : 1
+0.065	    recolourNumNeighboursFwd                        : 8
+0.065	    recolourNumNeighboursBwd                        : 1
+0.065	    recolourUseDistWeightedAvgFwd                   : 1
+0.065	    recolourUseDistWeightedAvgBwd                   : 1
+0.065	    recolourSkipAvgIfIdenticalSourcePointPresentFwd : 1
+0.065	    recolourSkipAvgIfIdenticalSourcePointPresentBwd : 0
+0.065	    recolourDistOffsetFwd                           : 4
+0.065	    recolourDistOffsetBwd                           : 4
+0.065	    recolourMaxGeometryDist2Fwd                     : 1000
+0.065	    recolourMaxGeometryDist2Bwd                     : 1000
+0.065	    recolourMaxAttributeDist2Fwd                    : 1000
+0.065	    recolourMaxAttributeDist2Bwd                    : 1000
+0.079	    color
+0.079	        attribute                             : ...
+0.079	        attrScale                             : 0
+0.079	        attrOffset                            : 0
+0.079	        bitdepth                              : 8
+0.079	        defaultValue                          : 
+0.079	        colourMatrix                          : 1 (Bt709)
+0.079	        transformType                         : 0 (RAHT)
+0.079	        integerHaar                           : 0
+0.079	        rahtExtension                         : 1
+0.079	        rahtPredictionEnabled                 : 1
+0.079	        rahtPredictionThreshold0              : 2
+0.079	        rahtPredictionThreshold1              : 6
+0.079	        rahtSubnodePredictionEnabled          : 1
+0.079	        rahtPredictionSearchRange             : 50000
+0.079	        rahtPredictionWeights                 : 9, 3, 1, 5, 2
+0.079	        numberOfNearestNeighborsInPrediction  : 2
+0.079	        adaptivePredictionThreshold           : 0
+0.079	        intraLodSearchRange                   : -1
+0.079	        interLodSearchRange                   : -1
+0.079	        predictionWithDistributionEnabled     : 1
+0.079	        lod_neigh_bias                        : 1, 1, 1
+0.079	        lodDecimator                          : 0 (None)
+0.079	        max_num_direct_predictors             : 3
+0.079	        direct_avg_predictor_disabled_flag    : 0
+0.079	        predWeightBlending                    : 0
+0.079	        levelOfDetailCount                    : 0
+0.079	        dist2                                 : 0
+0.079	        dist2PercentileEstimate               : 0.85
+0.079	        positionQuantizationScaleAdjustsDist2 : 0
+0.079	        lodSamplingPeriod                     : 
+0.079	        intraLodPredictionSkipLayers          : -1
+0.079	        interComponentPredictionEnabled       : 0
+0.079	        lastComponentPredictionEnabled        : 1
+0.079	        canonical_point_order_flag            : 0
+0.079	        max_points_per_sort_log2_plus1        : 0
+0.079	        spherical_coord_flag                  : 0
+0.079	        attrSphericalMaxLog2                  : 0
+0.079	        aps_scalable_enable_flag              : 0
+0.079	        max_neigh_range                       : 4
+0.079	        qp                                    : 36
+0.079	        qpChromaOffset                        : -2
+0.079	        aps_slice_qp_deltas_present_flag      : 0
+0.079	        qpLayerOffsetsLuma                    : 
+0.079	        qpLayerOffsetsChroma                  : 
+0.079	        quantNeighWeight                      : 16, 8, 4
+0.079	        attributeInterPredictionEnabled       : 0
+0.079	        attrInterPredSearchRange              : 128
+0.079	        rahtEnableCodeLayer                   : 1
+0.079	        attrInterPredTranslationThresh        : 1000
+0.079	        QPShiftStep                           : 0
+0.079	        attrInterIntraSliceRDO                : 0
+0.079	        rahtInterPredictionDepthMinus1        : 9
+0.079	        rahtInterSendFilters                  : 0
+0.079	        rahtInterSkipFilteringLayers          : 3
+0.079	
+0.326	Slice number: 1
+0.400	Number of points = 757691
+0.400	Number of nodes = 793
+0.400	Estimation of sampling = 1.03524
+0.400	distanceSearchEncoder = 2
+0.423	Loop on sampling for max 1100000 points 
+0.627	Sub-sampling 1 gives 810484 points 
+0.629	positions bitstream size 689 B (0.00727473 bpp)
+0.629	positions processing time (user): 0.268 s
+2.807	colors bitstream size 9710 B (0.102522 bpp)
+2.807	colors processing time (user): 0.551 s
+2.811	Total frame size 10460 B
+2.811	Total bitstream size 10460 B
+2.811	Processing time (wall): 2.731 s
+2.811	Processing time (user): 2.523 s

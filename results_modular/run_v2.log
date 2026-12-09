@@ -1,0 +1,131 @@
+rep 1 : 41.9 s, 637.3 J bruts (somme des étapes 637.3 J)
+rep 2 : 41.4 s, 624.5 J bruts (somme des étapes 624.5 J)
+rep 3 : 41.4 s, 622.7 J bruts (somme des étapes 622.7 J)
+rep 4 : 41.5 s, 621.5 J bruts (somme des étapes 621.5 J)
+rep 5 : 41.4 s, 618.0 J bruts (somme des étapes 618.0 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.2
+calcul_normales            5.12    12%       46.3    10%                9.0
+segmentation_initiale      7.33    18%       87.1    18%               11.9
+patchs_emballage           1.80     4%       22.6     5%               12.5
+video_occupation           0.46     1%        5.7     1%               12.5
+video_geometrie           12.60    30%      153.4    32%               12.2
+preparation_texture        1.74     4%       19.8     4%               11.3
+video_texture             11.68    28%      132.8    28%               11.4
+post_traitement            0.63     2%        6.4     1%               10.1
+TOTAL                     41.45   100%      475.0   100%               11.5
+
+résultats : results_modular/vpcc_rb_r1_v2/stages.csv
+rep 1 : 44.1 s, 659.3 J bruts (somme des étapes 659.3 J)
+rep 2 : 43.9 s, 660.7 J bruts (somme des étapes 660.7 J)
+rep 3 : 44.0 s, 663.1 J bruts (somme des étapes 663.1 J)
+rep 4 : 44.0 s, 664.5 J bruts (somme des étapes 664.5 J)
+rep 5 : 44.0 s, 663.0 J bruts (somme des étapes 663.0 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.3
+calcul_normales            5.12    12%       46.4     9%                9.1
+segmentation_initiale      7.33    17%       87.5    17%               11.9
+patchs_emballage           1.80     4%       22.7     4%               12.6
+video_occupation           0.46     1%        5.6     1%               12.4
+video_geometrie           14.27    32%      173.8    34%               12.2
+preparation_texture        1.76     4%       20.0     4%               11.4
+video_texture             12.50    28%      142.1    28%               11.4
+post_traitement            0.69     2%        7.0     1%               10.2
+TOTAL                     43.99   100%      506.0   100%               11.5
+
+résultats : results_modular/vpcc_rb_r3_v2/stages.csv
+rep 1 : marqueurs introuvables : ['video_occupation', 'video_geometrie', 'preparation_texture', 'video_texture', 'post_traitement']
+rep 2 : marqueurs introuvables : ['video_occupation', 'video_geometrie', 'preparation_texture', 'video_texture', 'post_traitement']
+rep 3 : marqueurs introuvables : ['video_occupation', 'video_geometrie', 'preparation_texture', 'video_texture', 'post_traitement']
+rep 4 : marqueurs introuvables : ['video_occupation', 'video_geometrie', 'preparation_texture', 'video_texture', 'post_traitement']
+rep 5 : marqueurs introuvables : ['video_occupation', 'video_geometrie', 'preparation_texture', 'video_texture', 'post_traitement']
+rep 1 : 50.1 s, 748.8 J bruts (somme des étapes 748.8 J)
+rep 2 : 50.1 s, 752.1 J bruts (somme des étapes 752.1 J)
+rep 3 : 50.1 s, 756.7 J bruts (somme des étapes 756.7 J)
+rep 4 : 50.2 s, 753.9 J bruts (somme des étapes 753.9 J)
+rep 5 : 50.1 s, 754.1 J bruts (somme des étapes 754.1 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.2
+calcul_normales            5.13    10%       46.6     8%                9.1
+segmentation_initiale      7.33    15%       87.6    15%               11.9
+patchs_emballage          37.56    75%      439.5    76%               11.7
+TOTAL                     50.09   100%      574.7   100%               11.5
+
+résultats : results_modular/vpcc_rb_r5_v2/stages.csv
+rep 1 : marqueurs introuvables : ['video_texture', 'post_traitement']
+rep 2 : marqueurs introuvables : ['video_texture', 'post_traitement']
+rep 3 : marqueurs introuvables : ['video_texture', 'post_traitement']
+rep 4 : marqueurs introuvables : ['video_texture', 'post_traitement']
+rep 5 : marqueurs introuvables : ['video_texture', 'post_traitement']
+rep 1 : 28.6 s, 433.7 J bruts (somme des étapes 433.7 J)
+rep 2 : 28.5 s, 430.7 J bruts (somme des étapes 430.7 J)
+rep 3 : 28.5 s, 432.1 J bruts (somme des étapes 432.1 J)
+rep 4 : 28.5 s, 432.0 J bruts (somme des étapes 432.0 J)
+rep 5 : 28.6 s, 426.3 J bruts (somme des étapes 426.3 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.3
+calcul_normales            5.13    18%       46.4    14%                9.1
+segmentation_initiale      7.33    26%       87.4    26%               11.9
+patchs_emballage           1.80     6%       22.9     7%               12.7
+video_occupation           0.45     2%        5.7     2%               12.5
+video_geometrie            6.33    22%       78.1    24%               12.3
+preparation_texture        7.41    26%       88.2    27%               11.9
+TOTAL                     28.53   100%      330.2   100%               11.6
+
+résultats : results_modular/vpcc_rb_r3_depth2_v2/stages.csv
+
+== vpcc_rb_r1 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.9 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             58.2 J   5.12 s  ->     46.3 J   5.12 s
+segmentation_initiale       99.0 J   7.45 s  ->     87.1 J   7.33 s
+patchs_emballage            26.1 J   1.82 s  ->     22.6 J   1.80 s
+video_occupation             6.6 J   0.45 s  ->      5.7 J   0.46 s
+video_geometrie            170.4 J  14.60 s  ->    153.4 J  12.60 s
+preparation_texture          2.2 J   0.20 s  ->     19.8 J   1.74 s
+video_texture              137.9 J  12.12 s  ->    132.8 J  11.68 s
+post_traitement              7.1 J   0.63 s  ->      6.4 J   0.63 s
+TOTAL                      508.6 J  42.45 s  ->    475.0 J  41.45 s
+
+== vpcc_rb_r3 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.8 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             50.4 J   4.97 s  ->     46.4 J   5.12 s
+segmentation_initiale       87.0 J   7.30 s  ->     87.5 J   7.33 s
+patchs_emballage            23.1 J   1.76 s  ->     22.7 J   1.80 s
+video_occupation             5.7 J   0.44 s  ->      5.6 J   0.46 s
+video_geometrie            188.6 J  15.53 s  ->    173.8 J  14.27 s
+preparation_texture          2.1 J   0.19 s  ->     20.0 J   1.76 s
+video_texture              141.3 J  12.42 s  ->    142.1 J  12.50 s
+post_traitement              7.4 J   0.67 s  ->      7.0 J   0.69 s
+TOTAL                      505.4 J  43.29 s  ->    506.0 J  43.99 s
+
+== vpcc_rb_r5 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.8 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             50.8 J   4.97 s  ->     46.6 J   5.13 s
+segmentation_initiale       86.8 J   7.29 s  ->     87.6 J   7.33 s
+patchs_emballage            23.0 J   1.77 s  ->    439.5 J  37.56 s
+video_occupation            12.6 J   0.97 s  ->        -         
+video_geometrie            216.6 J  18.15 s  ->        -         
+preparation_texture          2.2 J   0.19 s  ->        -         
+video_texture              175.7 J  15.45 s  ->        -         
+post_traitement              7.0 J   0.64 s  ->        -         
+TOTAL                      578.1 J  49.49 s  ->    574.7 J  50.09 s
+
+== vpcc_rb_r3_depth2 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.8 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             50.5 J   4.97 s  ->     46.4 J   5.13 s
+segmentation_initiale       87.3 J   7.30 s  ->     87.4 J   7.33 s
+patchs_emballage            23.1 J   1.76 s  ->     22.9 J   1.80 s
+video_occupation             5.7 J   0.45 s  ->      5.7 J   0.45 s
+video_geometrie             98.8 J   7.75 s  ->     78.1 J   6.33 s
+preparation_texture          2.4 J   0.19 s  ->     88.2 J   7.41 s
+video_texture               56.8 J   4.96 s  ->        -         
+post_traitement              7.5 J   0.69 s  ->        -         
+TOTAL                      333.1 J  28.12 s  ->    330.2 J  28.53 s

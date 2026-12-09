@@ -33,3 +33,4 @@ results*/raw/logs/
 *.bak2
 *.log
 *.txt
+!results_modular/**/*.log

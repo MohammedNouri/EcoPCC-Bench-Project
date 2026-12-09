@@ -1,0 +1,66 @@
+écrit configs/markers_vpcc_r5_v2.json
+écrit configs/markers_vpcc_any_v2.json
+rep 1 : 50.0 s, 755.3 J bruts (somme des étapes 755.3 J)
+rep 2 : 49.9 s, 747.1 J bruts (somme des étapes 747.1 J)
+rep 3 : 50.0 s, 750.4 J bruts (somme des étapes 750.4 J)
+rep 4 : 50.0 s, 745.9 J bruts (somme des étapes 745.9 J)
+rep 5 : 50.1 s, 751.5 J bruts (somme des étapes 751.5 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.1
+calcul_normales            5.13    10%       46.2     8%                9.0
+segmentation_initiale      7.33    15%       87.0    15%               11.9
+patchs_emballage           1.79     4%       22.8     4%               12.7
+video_occupation           0.99     2%       12.3     2%               12.5
+video_geometrie           16.82    34%      200.2    35%               11.9
+preparation_texture        1.72     3%       19.5     3%               11.3
+video_texture             15.49    31%      176.2    31%               11.4
+post_traitement            0.66     1%        6.6     1%               10.1
+TOTAL                     50.01   100%      571.8   100%               11.4
+
+résultats : results_modular/vpcc_rb_r5_v2/stages.csv
+rep 1 : 28.5 s, 431.2 J bruts (somme des étapes 431.2 J)
+rep 2 : 28.5 s, 431.8 J bruts (somme des étapes 431.8 J)
+rep 3 : 28.5 s, 432.5 J bruts (somme des étapes 432.5 J)
+rep 4 : 28.5 s, 432.6 J bruts (somme des étapes 432.6 J)
+rep 5 : 28.5 s, 430.6 J bruts (somme des étapes 430.6 J)
+
+Médiane de 5 répétitions (énergie nette = brute − 3.57 W × durée)
+étape                   temps s   part  E nette J   part  puissance nette W
+debut                      0.07     0%        0.8     0%               11.2
+calcul_normales            5.12    18%       46.4    14%                9.1
+segmentation_initiale      7.33    26%       87.3    26%               11.9
+patchs_emballage           1.80     6%       22.8     7%               12.7
+video_occupation           0.45     2%        5.6     2%               12.4
+video_geometrie            6.32    22%       78.1    24%               12.4
+preparation_texture        1.74     6%       22.1     7%               12.7
+video_texture              4.95    17%       59.5    18%               12.0
+post_traitement            0.70     2%        7.1     2%               10.1
+TOTAL                     28.48   100%      330.1   100%               11.6
+
+résultats : results_modular/vpcc_rb_r3_depth2_v2/stages.csv
+
+== vpcc_rb_r5 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.8 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             50.8 J   4.97 s  ->     46.2 J   5.13 s
+segmentation_initiale       86.8 J   7.29 s  ->     87.0 J   7.33 s
+patchs_emballage            23.0 J   1.77 s  ->     22.8 J   1.79 s
+video_occupation            12.6 J   0.97 s  ->     12.3 J   0.99 s
+video_geometrie            216.6 J  18.15 s  ->    200.2 J  16.82 s
+preparation_texture          2.2 J   0.19 s  ->     19.5 J   1.72 s
+video_texture              175.7 J  15.45 s  ->    176.2 J  15.49 s
+post_traitement              7.0 J   0.64 s  ->      6.6 J   0.66 s
+TOTAL                      578.1 J  49.49 s  ->    571.8 J  50.01 s
+
+== vpcc_rb_r3_depth2 : énergie nette (J) / temps (s), ancien -> v2
+debut                        0.8 J   0.07 s  ->      0.8 J   0.07 s
+calcul_normales             50.5 J   4.97 s  ->     46.4 J   5.12 s
+segmentation_initiale       87.3 J   7.30 s  ->     87.3 J   7.33 s
+patchs_emballage            23.1 J   1.76 s  ->     22.8 J   1.80 s
+video_occupation             5.7 J   0.45 s  ->      5.6 J   0.45 s
+video_geometrie             98.8 J   7.75 s  ->     78.1 J   6.32 s
+preparation_texture          2.4 J   0.19 s  ->     22.1 J   1.74 s
+video_texture               56.8 J   4.96 s  ->     59.5 J   4.95 s
+post_traitement              7.5 J   0.69 s  ->      7.1 J   0.70 s
+TOTAL                      333.1 J  28.12 s  ->    330.1 J  28.48 s

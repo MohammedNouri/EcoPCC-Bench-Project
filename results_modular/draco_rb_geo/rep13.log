@@ -1,0 +1,10 @@
+0.034	Encoder options:
+0.034	  Compression level = 7
+0.034	  Positions: Quantization = 9 bits
+0.034	
+0.147	Encoded point cloud saved to /tmp/dr/geo.drc (112 ms to encode).
+0.147	
+0.147	Encoded size = 184927 bytes
+0.147	
+0.147	For better compression, increase the compression level up to '-cl 10' .
+0.147	
