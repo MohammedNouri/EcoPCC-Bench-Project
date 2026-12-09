@@ -1,0 +1,23 @@
+# Données : jamais dans le dépôt (licences)
+data/
+*.ply
+*.bin
+*.drc
+*.mp4
+*.hevc
+# Binaires et sources des codecs (compilés localement)
+tools/
+build/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# LaTeX
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+# Mesures brutes volumineuses (publier à part, voir README)
+results_raw/

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce travail, merci de le citer."
+title: "EcoPCC-Bench : compromis débit–qualité–temps–énergie de G-PCC, V-PCC et Draco"
+authors:
+  - family-names: Nouri
+    given-names: Mohammed Yassine
+  - family-names: Djamal
+    given-names: Ousman
+repository-code: "https://github.com/MohammedNouri/ecopcc-bench"

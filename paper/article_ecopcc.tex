@@ -1,0 +1,595 @@
+% !TEX program = pdflatex
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,top=1.8cm,bottom=1.9cm,left=1.6cm,right=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% --- style de type IEEE : sections en chiffres romains, sous-sections en lettres
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalfont\small\scshape}{\thesection.\ }{0pt}{}
+\titleformat{\subsection}{\normalfont\small\itshape}{\thesubsection.\ }{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,justification=justified}
+\captionsetup[table]{labelfont=bf,textfont=sc,font=footnotesize}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\raggedbottom
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+\newcommand{\pc}[1]{#1\,\%}
+\newcommand{\x}[1]{$\times$#1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\figfile}[2]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize Figure à placer : \texttt{\detokenize{#1}}}}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{EcoPCC-Bench : compromis débit--qualité--temps--énergie\\ de G-PCC, V-PCC et Draco pour la compression de nuages de points}}
+\author{Mohammed Yassine Nouri \quad Ousman Djamal\\[1pt]
+{\small Département Informatique, Faculté des sciences de Safi, Maroc}}
+\date{}
+
+\begin{document}
+\maketitle
+\renewcommand{\abstractname}{}
+\begin{abstract}
+\noindent\small\bfseries
+\textbf{Résumé}\,---\,Les codecs de nuages de points G-PCC et V-PCC (MPEG) et Draco (Google) sont d'ordinaire comparés par leur courbe débit--qualité. Nous y ajoutons le temps et l'énergie d'encodage, lue sur le compteur RAPL d'un Intel Core i5-1135G7 (un seul c\oe ur), et comparons les codecs à qualité géométrique égale (D1) sur 16~nuages statiques et 4~séquences dynamiques. V-PCC utilise \x{0,35} les bits de G-PCC sur les corps 8i et \x{0,15} sur Owlii, mais 16 à 31 fois son énergie d'encodage ; Draco consomme 0,2 à 0,65 fois l'énergie de G-PCC mais demande 10 à 88 fois plus de bits. Aucun codec ne bat G-PCC à la fois en bits et en énergie. L'énergie vaut la puissance (11 à 12~W, quasi constante) multipliée par le temps ; le codec la fait varier d'un facteur 25, le contenu de 3 à 9. Un plan factoriel 3\,$\times$\,3 sépare les paramètres d'un point de fonctionnement : pour G-PCC l'énergie ne dépend que de l'échelle de position (\x{4,1}), le QP de couleur la laissant inchangée (\x{1,004}) ; pour V-PCC, le QP de géométrie explique \pc{67} de l'énergie et le QP de couleur \pc{33}. Plafonner la fréquence à 2,0~GHz divise l'énergie brute par environ deux.
+
+\smallskip\noindent\textbf{Mots-clés}\,---\,compression de nuages de points, G-PCC, V-PCC, Draco, énergie, RAPL, débit--distorsion, plan factoriel.
+
+\smallskip\noindent\textbf{Abstract}\,---\,\textit{We benchmark G-PCC, V-PCC and Draco on rate, quality, time and RAPL-measured energy at equal D1 quality (16 static clouds, 4 dynamic sequences, one core of a laptop CPU). No codec beats G-PCC on both bits and energy: V-PCC needs 0.15--0.35$\times$ the bits at 16--31$\times$ the encoding energy; Draco uses 0.2--0.65$\times$ the energy at 10--88$\times$ the bits. A 3$\times$3 factorial design shows that G-PCC energy depends only on the position scale, while V-PCC energy is split between geometry QP (67\,\%) and colour QP (33\,\%).}
+\end{abstract}
+
+%====================================================================
+\section{Motivation et question de recherche}\label{sec:intro}
+Les nuages de points colorés (avatars, scènes volumétriques, relevés de sites) pèsent des centaines de mégaoctets par image. MPEG a normalisé G-PCC, qui code la géométrie dans l'espace 3D (octree, trisoup) et la couleur par transformée (RAHT, lifting), et V-PCC, qui projette le nuage en vidéos 2D codées par un codec vidéo~\cite{schwarz2019,graziosi2020}. Draco, bibliothèque de Google fondée sur un arbre kd, est très utilisée hors MPEG. Le choix se fait d'ordinaire sur le débit à qualité donnée, or l'encodage peut s'exécuter sur batterie ou en temps réel, où le temps et l'énergie comptent autant que la taille du flux.
+
+Les comparaisons existantes portent sur l'efficacité de codage et la complexité~\cite{liu2019,christensen2022,lascas2024} ; à notre connaissance, aucune ne rapporte l'énergie lue sur RAPL à qualité égale pour les trois codecs, ni ne sépare l'influence de chaque paramètre d'un point de fonctionnement. Nous répondons à trois questions :
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2em]
+\item Quel codec offre le meilleur compromis débit--qualité, et cela change-t-il avec le contenu ?
+\item Ce classement tient-il avec le temps et l'énergie ?
+\item De quoi dépend l'énergie d'encodage : plateforme, codec, contenu ou point de fonctionnement ?
+\end{enumerate}
+\textbf{Contributions.} (i)~Une comparaison à qualité égale sur quatre grandeurs (débit, qualité, temps, énergie). (ii)~Une décomposition de l'énergie : identité énergie~=~puissance~$\times$~temps, amplitude des facteurs, répartition par étape. (iii)~Un plan factoriel 3\,$\times$\,3 qui isole l'influence de chaque paramètre de quantification. (iv)~Un protocole reproductible, avec ses limites.
+
+%====================================================================
+\section{Technologies PCC et implémentations retenues}\label{sec:tech}
+Les codecs suivent les conditions de test communes (CTC) de MPEG quand elles existent (tableau~\ref{tab:codecs}).
+\begin{table}[H]
+\centering\footnotesize
+\caption{Codecs et points de fonctionnement}\label{tab:codecs}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{2.5cm}Y@{}}
+\toprule
+Codec & Version & Configuration (points) \\
+\midrule
+G-PCC & TMC13 release-v23.0-rc2 & octree, attributs RAHT, avec perte (r01--r06) ; options testées : trisoup (r01--r04), lifting \\
+V-PCC & TMC2, HM-16.20+SCM-8.8 & All-Intra, Low-Delay, Random-Access (r1--r5 ; r1, r3, r5 en dynamique) \\
+Draco & 1.5.9 & \code{-cl 7}, \code{--skip NORMAL} (d0--d5, \code{-qp}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Choix communs aux trois codecs}
+Chaque point de fonctionnement change plusieurs paramètres à la fois. Pour G-PCC (Redandblack, 10~bits), l'échelle de position va de 1/8 (r01) à 15/16 (r06) et le QP de couleur de 51 à 22. Pour V-PCC, le QP de géométrie va de 32 à 16, le QP de couleur de 42 à 22, la précision d'occupation valant 4 (2 à r5). Pour Draco, seul \code{-qp} varie, de la profondeur $-4$ à $+1$ ; la version 1.5.9 n'a aucune option de quantification de la couleur, codée sans perte.
+
+\subsection{Écarts par rapport aux CTC}
+(i)~Les traces de flux de V-PCC sont activées (\code{BITSTREAM\_TRACE=ON}), faute de quoi la compilation échoue. (ii)~Le sous-module privé \code{v3c-cpp-coder}, réservé aux membres de MPEG, est désactivé. (iii)~V-PCC ne converge pas avec les réglages CTC sur les nuages natifs épars de 12~bits : sur Shiva natif, l'encodeur n'a pas terminé en plus de 10~heures, plus de la moitié des points étant codés comme points orphelins ; ces contenus sont donc comparés en versions 10~bits. (iv)~Pour les contenus ajoutés, les fichiers de configuration de V-PCC ne diffèrent de ceux des CTC que par trois lignes (chemin, nombre d'images, image de départ). (v)~Draco n'est pas un codec MPEG, et sa couleur est restituée sans perte. (vi)~G-PCC et Draco codent image par image en dynamique. Versions : TMC13 \code{a3d15c5} (release-v23.0-rc2), TMC2 \code{f891c01}, \code{pc\_error} \code{bd6df59}, Draco \code{d6c1acf}.
+
+%====================================================================
+\section{Jeux de données et caractéristiques des contenus}\label{sec:data}
+Le jeu comprend 16 nuages statiques (11 scènes, dont 5 en deux résolutions) et 4 séquences dynamiques de 16 images (tableau~\ref{tab:data}). Les cinq scans, épars en 12--13~bits, ne convergent pas avec V-PCC aux réglages CTC : ils sont ramenés à 10~bits par fusion des points d'une même case (de \pc{10,8} pour Shiva à \pc{64,4} pour House). Les résultats de V-PCC sur les scans valent donc pour ces versions réduites. Pour D2, les normales sont calculées par Open3D ($k=16$) pour les 8i, fournies par les fichiers pour Owlii, et lues dans les fichiers puis moyennées pour les scans. Ont été écartés : RWT70 St~Michael (absent des fichiers de configuration des CTC), Owlii en dynamique (archives non extractibles partiellement, mémoire insuffisante : environ 15~Go pour 16~images), et Queen, les nuages LiDAR et UVG-VPC (limites de temps et d'accès aux données).
+\begin{table}[H]
+\centering\footnotesize
+\caption{Jeux de données}\label{tab:data}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}Y c@{}}
+\toprule
+Famille & Contenus & Bits \\
+\midrule
+8i (corps) & Longdress, Loot, Soldier, Redandblack & 10 \\
+Owlii (corps) & Basketball player, Dancer & 11 \\
+Scans (10 bits) & Shiva, Facade, Arco, Unicorn, House & 10 \\
+Scans (natifs) & mêmes cinq scans (CTC MPEG) & 12--13 \\
+Dynamique & les quatre corps 8i, 16 images & 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%====================================================================
+\section{Protocole d'équivalence et points de fonctionnement}\label{sec:protocol}
+\subsection{Métriques de débit et de qualité}
+Le débit est le nombre de bits du flux divisé par le nombre de points du nuage source. La géométrie est évaluée par D1 (point-à-point) et D2 (point-à-plan)~\cite{tian2017}, en PSNR : pour une crête $P$ et une erreur quadratique moyenne $\mathrm{EQM}$,
+\begin{equation}
+\mathrm{PSNR}=10\log_{10}\!\big(3P^2/\mathrm{EQM}\big).
+\end{equation}
+La couleur est évaluée par le PSNR de la luminance Y. La qualité est calculée avec \code{pc\_error} 0.14.2 dans une passe séparée, hors mesure d'énergie.
+
+\subsection{Comparaison à qualité égale}
+Pour deux codecs : (1)~on retient la plage de D1 qu'ils atteignent tous deux ; (2)~on prend trois niveaux (15, 50 et 85\,\% de la plage : bas, moyen, haut) ; (3)~on interpole le logarithme de la grandeur en fonction de la qualité ; (4)~on calcule le rapport $r=m_{\text{codec}}/m_{\text{G-PCC}}$ pour les bits, l'énergie et le temps ; (5)~on résume par la moyenne géométrique sur les contenus d'une famille. Un contrôle par la méthode de Bjøntegaard~\cite{bjontegaard2001} donne un écart médian de $-\pc{1}$ (90\textsuperscript{e} centile : \pc{7}). La moyenne géométrique s'impose parce que les rapports se multiplient : un rapport de 2 et un rapport de 0,5 doivent s'annuler. Pour les cinq scans 10~bits (bits à D1 égal, niveau moyen), les rapports V-PCC~÷~G-PCC valent 1,44\,; 1,07\,; 4,49\,; 1,43 et 0,39 ; la moyenne arithmétique, tirée vers le haut par Arco, vaut 1,76, la moyenne géométrique 1,31. Un rapport inférieur à 1 signifie moins de bits ou moins d'énergie que G-PCC : « bits \x{0,35}, énergie \x{22} » veut dire 35\,\% des bits de G-PCC pour 22 fois son énergie.
+
+\subsection{Séquences dynamiques}
+V-PCC n'est mesuré qu'à r1, r3 et r5 ; la validation par retrait de points (r2 et r4 prédits depuis r1, r3, r5) donne une erreur médiane de \pc{1,2} sur l'énergie d'encodage (maximum \pc{4,3}) mais de \pc{11,7} sur les bits à D1 égal : les rapports d'énergie sont robustes, ceux de bits connus à une dizaine de pourcents près (figure~\ref{fig:valid}).
+\begin{figure}[H]
+\centering
+\figfile{fig_validation_trois_points.png}{\columnwidth}
+\caption{Validation par retrait de points : erreur de l'interpolation à trois points (r1, r3, r5) pour prédire r2 et r4 (positif : surestimation).}\label{fig:valid}
+\end{figure}
+
+%====================================================================
+\section{Méthodologie de mesure du temps et de l'énergie}\label{sec:measure}
+\subsection{Plateforme}
+Portable HP~15-dw3xxx (Intel Core i5-1135G7, 4~c\oe urs, 15~Gio, Ubuntu 22.04.5), un seul c\oe ur (\code{taskset}, c\oe ur~2), gouverneur \code{performance}, sans autre application.
+
+\subsection{Mesure de l'énergie}
+Le compteur RAPL du domaine \emph{package-0}~\cite{khan2018} cumule l'énergie de la puce ; chaque commande est encadrée par deux lectures. Le processeur consomme $P_0\approx 3{,}57$~W au repos, mesuré avant et après chaque campagne :
+\begin{equation}
+E_{\text{net}} = E_{\text{brute}} - P_0\,t .
+\end{equation}
+
+\subsection{Protocole et variabilité}
+Chaque point est répété 3 à 5 fois (médiane) ; la somme MD5 du flux est comparée à chaque répétition (figure~\ref{fig:pipe}). L'incertitude est d'environ $\pm\pc{3}$ de répétabilité, plus $\pm\pc{1{,}4}$ à $\pm\pc{1{,}6}$ liés au repos. Le compteur n'a pas été validé par un wattmètre externe. Précautions : attente d'une machine calme avant chaque série (autres c\oe urs sous \pc{2}), aucune autre application, sortie du décodage de G-PCC écrite en mémoire (\code{/dev/shm}) pour ne pas mesurer le disque, durée maximale par commande. Contrôles : flux identiques à chaque répétition dans les sept campagnes de codage ; coefficient de variation jusqu'à \pc{1,2} sur le temps (\pc{4,1} pour Draco) et \pc{1,6} sur l'énergie (\pc{5,1} dans l'étude des facteurs) ; deux lancements de Draco à plusieurs heures d'écart reproduits à $\pm\pc{3}$ ; dérive du repos jusqu'à 0,25~W ; en statique, écart interquartile de V-PCC de \pc{0,4} à \pc{0,7} sur cinq répétitions. \emph{Exception} : en dynamique, V-PCC n'a que deux répétitions en Random-Access et une seule exécution en All-Intra et en Low-Delay, donc aucune dispersion mesurée pour ces conditions.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_pipeline.png}
+\caption{Pipeline de mesure : le temps et l'énergie (phase~A) sont mesurés à part de la qualité (phase~B).}\label{fig:pipe}
+\end{figure}
+
+\subsection{Plan factoriel}
+Sur Redandblack 1550 : (G-PCC) échelle de position $\in\{1/8,1/2,15/16\}$ et QP de couleur $\in\{51,40,22\}$, dix répétitions ; (V-PCC) QP de géométrie $\in\{32,24,16\}$ et QP de couleur $\in\{42,32,22\}$, précision d'occupation fixée à 4, trois répétitions. Pour chaque grandeur (logarithme pour l'énergie, le temps et le débit ; dB pour D1 et Y), la variance est décomposée en effet de chaque paramètre et interaction ; la part du paramètre $A$ est $\mathrm{SS}_A/\mathrm{SS}_T$. Les cellules (1/8\,;\,51) et (1/2\,;\,40) de G-PCC redonnent exactement les flux de r01 et r03. Draco n'a qu'un paramètre de qualité et est exclu de ce plan.
+
+%====================================================================
+\section{Résultats débit--qualité, temps--qualité et énergie--qualité}\label{sec:results}
+\subsection{Nuages statiques}
+Les courbes débit--qualité (figure~\ref{fig:rd}) montrent que V-PCC domine G-PCC sur les corps humains en D1, D2 et Y, que le classement s'inverse sur les scans à haute qualité, et que Draco se situe à un débit supérieur d'un à deux ordres de grandeur. À D1 égal (figure~\ref{fig:lev}, tableau~\ref{tab:static}), V-PCC consomme 16 à 31 fois l'énergie d'encodage de G-PCC. Sur les scans 10~bits, son avantage en bits dépend de la qualité : \x{0,75} à basse qualité, \x{1,31} à qualité moyenne, \x{2,03} à haute qualité ; en couleur (Y), il reste plus économe (\x{0,62} en moyenne, mais \x{0,98} à haute qualité). Draco inverse le compromis : peu d'énergie, beaucoup de bits (la couleur pèse 81 à \pc{98} des bits de Draco sur Longdress : la géométrie seule coûte de 0,33 à 4,07 bit par point, contre 13,3 à 21,1 avec la couleur ; un seul contenu). Sur les scans natifs, l'écart de Draco à G-PCC en bits est plus faible (\x{10,6}) que sur les versions 10~bits (\x{35}) ; la cause probable, la faible densité d'occupation de la grille native, n'a pas été testée isolément : à D1 égal, G-PCC dépense de \x{2,4} à \x{10,6} plus de bits par point en natif que sur la version 10~bits (cinq paires de scans), Draco de \x{1,0} à \x{1,4} seulement. Les plages de D1 diffèrent entre versions, seuls les rapports à l'intérieur de chaque version sont comparables.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Rapports à G-PCC à D1 égal (moyennes géométriques sur les trois niveaux de qualité)}\label{tab:static}
+\begin{tabularx}{\columnwidth}{@{}Y c c c@{}}
+\toprule
+ & \multicolumn{2}{c}{V-PCC ÷ G-PCC} & Draco ÷ G-PCC \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Famille & Bits & Énergie & Énergie \\
+\midrule
+8i (4, 10 bits) & \x{0,35} & \x{22} & \x{0,40} \\
+Owlii (2, 11 bits) & \x{0,15} & \x{16} & \x{0,65} \\
+Scans (5, 10 bits) & \x{0,75}/\x{1,31}/\x{2,03} & \x{31} & \x{0,30} \\
+Scans natifs & --- & --- & \x{0,23} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize Bas/moyen/haut pour les scans ; < 1 = moins que G-PCC. Draco ÷ G-PCC en bits : \x{88} (corps, 8i et Owlii réunis), \x{35} (scans 10 bits), \x{10,6} (scans natifs).
+\end{table}
+
+\subsection{Séquences dynamiques}
+Pour V-PCC, la prédiction temporelle (Random-Access contre All-Intra) divise les bits par 2,5 (\x{0,397}) pour \x{2,18} d'énergie d'encodage, sans coût au décodage (\x{0,995}) ; le Low-Delay est dominé par le Random-Access (\x{0,575} les bits, \x{2,49} l'énergie) (figures~\ref{fig:rddyn} et~\ref{fig:tgain}, tableau~\ref{tab:dyn}). Le gain (moyenne des trois niveaux) va de \x{0,28} (Soldier, \pc{99,4} de points immobiles) à \x{0,55} (Redandblack, \pc{54,9}), Longdress, la plus mobile, faisant exception (\x{0,42}) ; avec quatre séquences ($\|\rho_{\text{Spearman}}|=0{,}8$, $p=0{,}20$), c'est une cohérence d'ordre, non une démonstration.
+Avec les mêmes quatre séquences, le rapport de bits RA\,÷\,AI est d'autant plus petit (gain plus fort) que la séquence est immobile ($\rho=-0{,}80$ avec la part de points immobiles entre images) et va dans le même sens que la variation de luminance entre images ($\rho=0{,}80$), mais il n'a aucun lien avec la texture locale ($\rho=0{,}00$) (figure~\ref{fig:motion}) ; avec $n=4$, aucun de ces coefficients n'est significatif.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_gain_mouvement.png}
+\caption{Gain de la prédiction temporelle (bits RA\,÷\,AI à D1 égal) selon (a)~la part de points immobiles, (b)~la variation de luminance entre images et (c)~la texture locale ; une séquence par point (Longdress en orange), $\rho$ de Spearman.}\label{fig:motion}
+\end{figure}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Rapports à G-PCC en dynamique (4 séquences, 16 images ; moyennes géométriques sur les trois niveaux)}\label{tab:dyn}
+\begin{tabularx}{\columnwidth}{@{}Y c c@{}}
+\toprule
+À D1 égal & Bits & Énergie \\
+\midrule
+V-PCC All-Intra ÷ G-PCC & \x{0,37} & \x{22} \\
+V-PCC Random-Access ÷ G-PCC & \x{0,147} & \x{47} \\
+Draco ÷ G-PCC & \x{79} & \x{0,40} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize G-PCC et Draco codent image par image, sans prédiction temporelle.
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\columnwidth]{rd_static.png}
+\caption{Courbes débit--qualité des nuages statiques (de haut en bas : Longdress, Basketball, Shiva 10~bits, Arco 10~bits ; de gauche à droite : D1, D2, Y en dB ; débit en bit par point source, échelle logarithmique). G-PCC : r01--r06 ; V-PCC All-Intra : r1--r5 ; Draco : d0--d5.}\label{fig:rd}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{levels_bars.png}
+\caption{Rapports à G-PCC aux trois niveaux de qualité à D1 égal (bas, moyen, haut). En haut : bits ; en bas : énergie d'encodage ; à gauche V-PCC, à droite Draco ; axes logarithmiques, la ligne noire marque la parité avec G-PCC.}\label{fig:lev}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\columnwidth]{rd_dyn.png}
+\caption{Courbes débit--qualité des quatre séquences dynamiques (Longdress, Soldier, Loot, Redandblack ; colonnes D1, D2, Y). V-PCC est tracé en All-Intra, Low-Delay et Random-Access ; G-PCC et Draco codent image par image.}\label{fig:rddyn}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{dyn_temporal_gain.png}
+\caption{Gain de la prédiction temporelle de V-PCC (Low-Delay et Random-Access relativement à All-Intra) sur les bits et sur l'énergie d'encodage, par séquence.}\label{fig:tgain}
+\end{figure}
+
+
+\subsection{Temps d'encodage et énergie de décodage}
+Le temps d'encodage suit l'énergie : à D1 égal, V-PCC prend \x{23} (8i), \x{18} (Owlii) et \x{33} (scans 10~bits) le temps de G-PCC, pour \x{22}, \x{16} et \x{31} son énergie (tableau~\ref{tab:time}) ; Draco prend \x{0,46}, \x{0,89} et \x{0,32} le temps de G-PCC. Le décodage est bien moins coûteux que l'encodage pour V-PCC, qui consomme tout de même \x{2,2} à \x{4,4} l'énergie de décodage de G-PCC. Pour Draco, le rapport de décodage dépend fortement du niveau de qualité : sur les corps 8i, \x{3,3} à basse qualité, \x{0,93} à qualité moyenne et \x{0,30} à haute qualité, car l'énergie de décodage de G-PCC croît avec le débit alors que celle de Draco varie peu. Dans le cas dynamique (niveau moyen), le décodage de V-PCC reste à \x{2,1} celui de G-PCC en All-Intra, Low-Delay et Random-Access ($\leq$\,\x{1,03} d'écart entre modes).
+\begin{table}[H]
+\centering\footnotesize
+\caption{Temps d'encodage et énergie de décodage relatifs à G-PCC (D1, niveau moyen)}\label{tab:time}
+\begin{tabularx}{\columnwidth}{@{}Y c c c c@{}}
+\toprule
+ & \multicolumn{2}{c}{V-PCC ÷ G-PCC} & \multicolumn{2}{c}{Draco ÷ G-PCC} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Famille & $t_{\text{enc}}$ & $E_{\text{déc}}$ & $t_{\text{enc}}$ & $E_{\text{déc}}$ \\
+\midrule
+8i (4, 10 bits) & \x{23,3} & \x{2,33} & \x{0,46} & \x{0,93} \\
+Owlii (2, 11 bits) & \x{18,1} & \x{2,15} & \x{0,89} & \x{2,05} \\
+Scans (5, 10 bits) & \x{33,0} & \x{4,37} & \x{0,32} & \x{0,55} \\
+Scans natifs & --- & --- & \x{0,24} & \x{0,23} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dépendance à la métrique de qualité}
+Les rapports précédents sont donnés à D1 égal, en moyenne sur les trois niveaux de qualité ; les tableaux de cette sous-section et des suivantes sont au niveau moyen, d'où de légers écarts avec le tableau~\ref{tab:static} (par exemple \x{74} contre \x{88} pour les bits de Draco, ce dernier regroupant 8i et Owlii). Le choix de la métrique les modifie nettement (tableau~\ref{tab:metric}). Pour V-PCC, l'avantage en bits sur G-PCC est le plus marqué en D1 ; à D2 égal, il est réduit sur les corps 8i (\x{0,73} au lieu de \x{0,35}) et inversé sur les scans (\x{2,3} au lieu de \x{1,3}) ; en couleur (Y), il reste net sur les corps (\x{0,38} et \x{0,29}) et sur les scans (\x{0,59}). L'énergie, elle, change peu de métrique en métrique (de \x{16} à \x{39} pour V-PCC). Pour Draco, l'écart en bits est le plus faible en Y (\x{4} à \x{47} contre \x{9} à \x{134} en D1), probablement parce que Draco code la couleur sans perte.
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Rapports à G-PCC selon la métrique (niveau moyen) : bits puis énergie d'encodage}\label{tab:metric}
+\begin{tabularx}{\columnwidth}{@{}Y ccc ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{V-PCC ÷ G-PCC} & \multicolumn{3}{c}{Draco ÷ G-PCC} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Bits & D1 & D2 & Y & D1 & D2 & Y \\
+\midrule
+8i & 0,35 & 0,73 & 0,38 & 74 & 87 & 24 \\
+Owlii & 0,15 & 0,28 & 0,29 & 134 & 142 & 47 \\
+Scans 10 bits & 1,31 & 2,28 & 0,59 & 32 & 36 & 17 \\
+Scans natifs & --- & --- & --- & 9,0 & 9,3 & 4,1 \\
+\midrule
+Énergie & D1 & D2 & Y & D1 & D2 & Y \\
+\midrule
+8i & 22 & 28 & 21 & 0,42 & 0,45 & 0,25 \\
+Owlii & 16 & 20 & 19 & 0,78 & 0,80 & 0,53 \\
+Scans 10 bits & 31 & 39 & 24 & 0,29 & 0,31 & 0,23 \\
+Scans natifs & --- & --- & --- & 0,22 & 0,22 & 0,17 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Détail par contenu}
+Les moyennes par famille cachent de fortes différences entre contenus (tableau~\ref{tab:content}). Sur les corps, les rapports sont stables d'un contenu à l'autre (V-PCC : \x{0,28} à \x{0,38} les bits de G-PCC pour les quatre 8i, \x{0,15} pour les deux Owlii). Sur les scans 10~bits, ils sont très dispersés : V-PCC va de \x{0,39} (House) à \x{4,5} (Arco) les bits de G-PCC, et de \x{16,5} à \x{56,9} l'énergie. La moyenne de \x{1,31} sur les scans ne décrit donc aucun contenu en particulier ; elle ne doit pas être lue comme un comportement typique. En dynamique (tableau~\ref{tab:dynct}, niveau moyen), la prédiction temporelle réduit les bits de \x{0,26} (Soldier) à \x{0,54} (Redandblack) pour \x{1,8} à \x{2,5} d'énergie d'encodage, et le décodage de V-PCC reste à \x{1,00} près.
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Rapports à G-PCC par contenu statique (D1, niveau moyen)}\label{tab:content}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l r cc cc@{}}
+\toprule
+ & & \multicolumn{2}{c}{V-PCC ÷ G-PCC} & \multicolumn{2}{c}{Draco ÷ G-PCC} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Contenu & Points (k) & Bits & Énergie & Bits & Énergie \\
+\midrule
+Longdress (8i) & 858 & 0,37 & 19,9 & 88 & 0,42 \\
+Loot (8i) & 805 & 0,28 & 23,4 & 68 & 0,42 \\
+Redandblack (8i) & 758 & 0,38 & 26,2 & 70 & 0,41 \\
+Soldier (8i) & 1\,089 & 0,38 & 20,3 & 72 & 0,43 \\
+Basketball (Owlii) & 2\,926 & 0,15 & 17,0 & 128 & 0,76 \\
+Dancer (Owlii) & 2\,593 & 0,15 & 16,0 & 141 & 0,80 \\
+Shiva (10 bits) & 900 & 1,44 & 38,1 & 32 & 0,28 \\
+Facade (10 bits) & 890 & 1,07 & 28,2 & 42 & 0,35 \\
+Arco (10 bits) & 1\,060 & 4,49 & 56,9 & 16 & 0,23 \\
+Unicorn (10 bits) & 1\,589 & 1,43 & 28,9 & 26 & 0,24 \\
+House (10 bits) & 1\,724 & 0,39 & 16,5 & 59 & 0,38 \\
+Shiva (natif) & 1\,009 & --- & --- & 7,2 & 0,17 \\
+Facade (natif) & 1\,596 & --- & --- & 15,6 & 0,27 \\
+Arco (natif) & 1\,482 & --- & --- & 6,0 & 0,17 \\
+Unicorn (natif) & 1\,995 & --- & --- & 3,4 & 0,17 \\
+House (natif) & 4\,849 & --- & --- & 25,9 & 0,39 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Séquences dynamiques : V-PCC Random-Access relativement à All-Intra, et rapports à G-PCC (D1, niveau moyen)}\label{tab:dynct}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}l r ccc cc@{}}
+\toprule
+ & & \multicolumn{3}{c}{RA ÷ AI} & RA ÷ G-PCC & Draco ÷ G-PCC \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(l){7-7}
+Séquence & Pts/image (k) & Bits & $E_{\text{enc}}$ & $E_{\text{déc}}$ & $E_{\text{enc}}$ & Bits \\
+\midrule
+Longdress & 795 & 0,39 & 2,47 & 0,98 & 50,1 & 88 \\
+Loot & 780 & 0,36 & 2,11 & 1,00 & 44,6 & 71 \\
+Redandblack & 704 & 0,54 & 2,40 & 0,98 & 61,4 & 72 \\
+Soldier & 1\,061 & 0,26 & 1,81 & 0,99 & 36,3 & 74 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%====================================================================
+\section{Dépendance au contenu et à la plateforme}\label{sec:depend}
+\subsection{Dépendance au contenu}
+À codec et point fixés, l'énergie varie d'un facteur 3 à 9 selon le contenu, et les rapports entre codecs changent de sens d'une famille à l'autre (tableau~\ref{tab:static}) : les résultats sont donnés par famille, jamais en un seul chiffre global.
+
+\subsection{L'énergie est de la puissance multipliée par le temps}
+L'énergie nette suit le temps avec une pente de 1,00 en échelle logarithmique (0,97 pour V-PCC) et un $R^2\geq 0{,}999$ (figure~\ref{fig:et}). La puissance nette moyenne à un c\oe ur est quasi constante par codec (Draco 11,0~W, V-PCC 11,5~W, G-PCC 12,1~W, $\pm\pc{5}$ selon le contenu) : comprendre l'énergie revient à comprendre le temps.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\columnwidth]{energy_vs_time.png}
+\caption{Énergie nette contre temps d'encodage, échelles logarithmiques, toutes exécutions ; les droites sont à puissance constante.}\label{fig:et}
+\end{figure}
+
+\subsection{Amplitude des facteurs}
+Le codec domine ; le nombre de threads est sans effet (V-PCC n'utilise qu'un c\oe ur). Le coût de V-PCC est surtout fixe (environ $316\pm 11$~J, soit \pc{68} de l'énergie à pleine taille sur Longdress), car la taille des images vidéo ne varie pas avec le nombre de points. Des modèles ajustés sur les mesures statiques et validés en laissant un contenu de côté le confirment : le temps de Draco est proportionnel au nombre de points à la puissance 1,26 ($R^2=0{,}95$, erreur typique \pc{10}) ; celui de G-PCC dépend du nombre de points et du débit ($R^2=0{,}955$, \pc{8,8}) ; celui de V-PCC se compose d'un coût fixe d'environ 316~J ($\pm 11$~J, intervalle à \pc{95}) et de 171~J par million de points ($R^2=0{,}84$, erreur typique \pc{15}, figure~\ref{fig:fixe}). La taille des vidéos de V-PCC ne varie pas avec le nombre de points (1280\,$\times$\,1280 à 25, 50 et \pc{100} des points de Longdress), d'où ce coût fixe ; il est amorti sur les nuages denses et les séquences, et pénalisant sur les petits nuages.
+\begin{figure}[H]
+\centering
+\figfile{fig_vpcc_cout_fixe.png}{0.9\columnwidth}
+\caption{V-PCC, Longdress : énergie nette d'encodage selon le nombre de points (sous-échantillonnage à 25, 50, 75 et \pc{100}). Ajustement linéaire $E=316+171$~J par million de points ; ordonnée à l'origine 316~J ($\pm 11$~J).}\label{fig:fixe}
+\end{figure}
+Le niveau de compression \code{-cl} de Draco change le temps sans changer sensiblement la taille du flux (écart total de \pc{1,1} sur trois valeurs, figure~\ref{fig:cl}). \textbf{Sous-échantillonnage.} Diviser le nombre de points par quatre (tirage aléatoire, qui change aussi la structure du nuage) fait baisser les octets de G-PCC de \pc{34} (49\,040 à 32\,323 octets) : les positions de \pc{45} (42\,402 à 23\,186 octets, de \pc{87} à \pc{72} du flux), la couleur augmentant de \pc{38} (6\,578 à 9\,077 octets) (figure~\ref{fig:oct}). L'explication probable, non isolée, est qu'un tirage aléatoire laisse des trous irréguliers dans la surface, que l'octree code moins bien par point. À qualité constante, D1 reste identique pour Draco (65,24~dB) et G-PCC (63,21~dB), et va de 63,3 à 69,4~dB pour V-PCC.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_gpcc_octets.png}
+\caption{G-PCC, Longdress : taille du flux de positions et de couleur selon le nombre de points (sous-échantillonnage aléatoire, 25 à \pc{100}).}\label{fig:oct}
+\end{figure}
+\textbf{Niveau \code{-cl} de Draco.} Un profil montre que \code{-cl} choisit le niveau du codeur d'arbre kd (gabarit \code{DynamicIntegerPointsKdTreeEncoder<N>}, $N=$\,\code{-cl} jusqu'à 6) ; \code{-cl}~6, 7 et 10 donnent le même fichier octet pour octet (1\,960\,199 octets). Le temps vaut 0,26~s à \code{-cl}~1, 0,28 à 0,29~s de 2 à 5 et 0,44~s dès 6 ; de \code{-cl}~5 à 7, l'énergie augmente de \pc{48} pour \pc{0,7} d'octets en moins. Le coude se situe à \code{-cl}~3 (3,10~J, 1,98~Mo) et le croisement énergie--taille vers \code{-cl}~2,3 (interpolé) : le point optimal dépend du critère. Sur Longdress seul ; le gabarit est lu dans les noms de fonctions, et l'énergie n'a été mesurée qu'aux niveaux 0, 3, 5, 7 et 10.
+L'amplitude de chaque facteur est résumée par le tableau~\ref{tab:factors} et la figure~\ref{fig:fac}.
+\begin{figure}[H]
+\centering
+\figfile{fig_draco_cl_taille_temps.png}{\columnwidth}
+\caption{Draco, Longdress : effet du niveau de compression \code{-cl} sur (a)~la taille du flux et (b)~le temps d'encodage.}\label{fig:cl}
+\end{figure}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Amplitude des facteurs de l'énergie d'encodage}\label{tab:factors}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}Y@{}}
+\toprule
+Facteur & Variation & Effet sur l'énergie \\
+\midrule
+Codec & G-PCC, V-PCC, Draco & \x{25} \\
+Contenu & scènes différentes & \x{3} à \x{9} \\
+Nombre de points & $\times$4 & Draco \x{4,4} ; G-PCC \x{2,2} ; V-PCC \x{1,3} \\
+Point de fonctionnement & grossier $\to$ fin & G-PCC \x{4,3} ; V-PCC \x{1,3} ; Draco \x{1,2} \\
+Draco \code{-cl} & 0 $\to$ 7 & \x{2,4}, qualité inchangée \\
+Prédiction temporelle & AI $\to$ RA & \x{2,2} \\
+Fréquence & max $\to$ 2,0~GHz & brute \x{0,47}--\x{0,50}, temps \x{2,05} \\
+Threads & réglage & \x{1,03} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{energy_factors.png}
+\caption{Facteurs de l'énergie d'encodage : nombre de points, fréquence du processeur et niveau de compression \code{-cl} de Draco.}\label{fig:fac}
+\end{figure}
+
+\subsection{Fréquence du processeur}
+Plafonner la fréquence de tous les CPU à 2,0~GHz divise l'énergie brute par environ deux (\x{0,47} à \x{0,50}) pour un temps multiplié par 2,05, parce que la puissance du paquet y est égale au repos. Ce minimum est établi parmi les plafonds mesurés avec les codecs (1,2 ; 2,0 ; 2,8 et 4,2~GHz) ; le palier n'a pas été testé à 2,2~GHz avec les codecs. À 1,2 et 2,0~GHz, l'énergie nette est presque nulle une fois le repos soustrait (de 0,14 à 3,8~J) et sa dispersion atteint \pc{10} à \pc{43} sur quatre cellules ; l'énergie brute de ces cellules varie de moins de \pc{2}, et c'est elle qui fonde la conclusion sur le minimum à 2,0~GHz.
+\begin{figure}[H]
+\centering
+\figfile{fig_palier_frequence.png}{0.9\columnwidth}
+\caption{Puissance du paquet sous charge (c\oe ur chargé, sans codec) selon le plafond de fréquence : tous les CPU plafonnés (bleu) ; seul cpu2 plafonné (vert et rouge) ; à 2,0~GHz, points isolés avec un échantillonneur sur cpu3 non plafonné (jaune) ou plafonné (gris). Repos : 3,57~W.}\label{fig:palier}
+\end{figure}
+
+\subsection{Influence du point de fonctionnement}
+Le point de fonctionnement change surtout le débit et la qualité, bien moins l'énergie (figure~\ref{fig:four}) : pour G-PCC, le débit est multiplié par 162 (0,023 à 3,72~bit par point) et l'énergie par 4,4 (12,9 à 56,1~J) ; pour V-PCC, le débit par 9,6 et l'énergie de \pc{35} seulement (669 à 904~J) ; pour Draco, le D1 gagne 30~dB (52,1 à 81,9~dB) pour \pc{21} d'énergie en plus (8,4 à 10,2~J). Les courbes de la figure~\ref{fig:ed} ne sont pas à qualité égale et ne servent pas à classer les codecs.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_points_quatre_grandeurs.png}
+\caption{Nuages statiques : (a)~D1, (b)~débit, (c)~temps et (d)~énergie d'encodage selon le rang du point de fonctionnement. Trait épais : moyenne des contenus (arithmétique pour D1, géométrique sinon) ; traits fins : un contenu. 16 contenus pour G-PCC et Draco, 11 pour V-PCC.}\label{fig:four}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_points_energie_debit.png}
+\caption{Énergie nette contre débit le long des points de fonctionnement (moyennes géométriques ; les chiffres sont les rangs).}\label{fig:ed}
+\end{figure}
+
+\textbf{Influence de chaque paramètre.} Pour G-PCC (tableau~\ref{tab:factorial}, figure~\ref{fig:fact}), l'énergie ne dépend que de l'échelle de position : de 1/8 à 15/16 elle est multipliée par 4,1, alors que le QP de couleur de 51 à 22 la change de \pc{0,4}. Le QP de couleur règle la qualité de la couleur (\pc{60} de la variance de Y) et une part du débit (\x{3,06}), mais pas la géométrie, fixée seulement par l'échelle (\pc{100} de D1). L'énergie suit un modèle affine du nombre de points décodés (13\,867, 211\,198 et 675\,478) : $E=5{,}83+0{,}0286$~J par millier de points ($R^2=0{,}9995$ ; trois valeurs distinctes seulement, donc sans intervalle de confiance). Pour V-PCC, les deux QP pèsent sur l'énergie (environ deux tiers et un tiers), avec de faibles amplitudes ; le QP de couleur domine le débit (\pc{87}) et Y (\pc{98}), et le QP de géométrie seul fixe D1.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Part de variance expliquée par chaque paramètre (Redandblack 1550) ; entre parenthèses, l'effet entre extrêmes}\label{tab:factorial}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{G-PCC} & \multicolumn{3}{c}{V-PCC} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Grandeur & Échelle & QP coul. & Inter. & QP géom. & QP coul. & Inter. \\
+\midrule
+Énergie & \pc{100} (\x{4,14}) & \pc{0} (\x{1,004}) & \pc{0} & \pc{67} (\x{1,12}) & \pc{33} (\x{1,08}) & \pc{0,3} \\
+Temps & \pc{100} (\x{4,00}) & \pc{0} (\x{1,008}) & \pc{0} & \pc{66} (\x{1,12}) & \pc{34} (\x{1,08}) & \pc{0,3} \\
+Débit & \pc{88} (\x{25,9}) & \pc{12} (\x{3,06}) & \pc{0,3} & \pc{11} (\x{1,64}) & \pc{87} (\x{4,09}) & \pc{2,0} \\
+D1 & \pc{100} (17,6 dB) & \pc{0} (0 dB) & \pc{0} & \pc{100} (5,0 dB) & \pc{0} (0 dB) & \pc{0} \\
+Y & \pc{36} (7,5 dB) & \pc{60} (9,7 dB) & \pc{3,2} & \pc{1} (0,75 dB) & \pc{98} (7,9 dB) & \pc{0,8} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_facteurs_points.png}
+\caption{Part de variance de l'énergie, du temps, du débit, de D1 et de Y expliquée par chaque paramètre (G-PCC à gauche, V-PCC à droite).}\label{fig:fact}
+\end{figure}
+
+\textbf{Découplage des paramètres.} Les neuf cellules ne révèlent aucun gain d'énergie à qualité égale en découplant les paramètres. Pour G-PCC, à échelle fixée l'énergie est la même pour les trois QP (12,12 ; 12,08 et 12,10~J à l'échelle 1/2) : D1 impose l'échelle minimale, donc l'énergie minimale, et r03 est déjà au minimum pour D1\,=\,63,2~dB et Y\,$\geq$\,30,9~dB. De QP~40 à QP~22, Y gagne 5,7~dB pour \pc{0,2} d'énergie, mais le débit est multiplié par 2,7. Pour V-PCC, r3 est la cellule la moins coûteuse pour D1\,$\geq$\,68,9~dB et Y\,$\geq$\,36~dB (506,5~J contre 536,7 et 538,1~J).
+
+\subsection{Options internes}
+Sur Redandblack (figure~\ref{fig:opt}), le trisoup de G-PCC coûte \x{4,43}, \x{2,50} et \x{1,51} l'énergie de l'octree à D1 égal (niveaux bas, moyen, haut), détaillé plus bas ; le lifting consomme \pc{10} à \pc{20} de moins que RAHT à Y égal. La profondeur de partition du codec vidéo de V-PCC (4 vers 2) retire environ \pc{35} de l'énergie (\x{0,64} à \x{0,66}) pour 0 à \pc{2} de bits en plus à D1 égal (figure~\ref{fig:optv}). Les trois autres options testées retirent de \pc{2} à \pc{11} d'énergie : couper le RDOQ la réduit de \pc{9} à \pc{11} mais ajoute \pc{7} à \pc{9} de bits ; couper le saut de transformée, de \pc{6} à \pc{7} pour des bits inchangés ; réduire les voisins de segmentation de 1024 à 256, de \pc{2} à \pc{3} seulement.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_options_vpcc.png}
+\caption{V-PCC All-Intra, Redandblack 1550 : rapport à la configuration CTC de (a)~l'énergie d'encodage et (b)~du débit, à D1 égal, aux niveaux 15, 50 et \pc{85} de la plage.}\label{fig:optv}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_options.png}
+\caption{Options de G-PCC : énergie nette d'encodage selon (a)~la qualité géométrique D1 et (b)~la qualité de la couleur Y ; octree ou trisoup, RAHT (trait plein) ou lifting (pointillé).}\label{fig:opt}
+\end{figure}
+\textbf{Trisoup.} Le trisoup n'est jamais moins coûteux que l'octree en énergie : à D2 égal les rapports sont \x{4,65}, \x{3,10} et \x{1,96}, à Y égal \x{2,14}, \x{1,39} et \x{1,32} (niveaux bas, moyen, haut). Il n'a que quatre points de fonctionnement (r01 à r04) et ne s'applique pas aux nuages très épars. Son énergie varie peu avec le point (26 à 36~J de r01 à r04, contre 6 à 26~J pour l'octree). Cela ne vient pas d'un coût fixe : le trisoup reconstruit presque tous les points sources à chaque point (758\,000 à 810\,000 points décodés en RAHT pour 757\,691 points sources), et l'énergie suit le nombre de points décodés pour les deux variantes ($E=5{,}0+0{,}034$~J par millier de points, $R^2=0{,}96$, figure~\ref{fig:tripts}) ; c'est une corrélation, non une preuve. Par étape, à qualité de couleur équivalente (octree r03 contre trisoup r01, $Y\approx 30{,}9$~dB, 20 répétitions), l'encodage dure 2,74~s contre 0,98~s et consomme 33,2~J contre 12,6~J (\x{2,6}) ; la couleur explique \pc{85} du surcoût (26,9~J contre 9,4~J), la géométrie \pc{12} (+2,4~J) et le démarrage \pc{3} (+0,6~J) (figure~\ref{fig:tristg}). Le surcoût ne vient donc pas surtout du codage de la géométrie : l'étape couleur est elle-même plus coûteuse quand la géométrie est en trisoup. Limites : un seul contenu ; la géométrie ne dure que 0,09~s (environ 9 échantillons du compteur), sa part est donc moins précise ; le lien entre le surcoût de la couleur et le nombre de points décodés n'est pas testé.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_trisoup_points_decodes.png}
+\caption{G-PCC, Redandblack 1550 : énergie nette d'encodage selon le nombre de points décodés, octree et trisoup, RAHT et lifting. Droite ajustée sur les dix points RAHT.}\label{fig:tripts}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_trisoup_etapes.png}
+\caption{G-PCC (RAHT), Redandblack 1550, octree r03 et trisoup r01 (couleur de qualité équivalente, $Y\approx 30{,}9$~dB) : (a)~énergie par étape ; (b)~part du surcoût du trisoup due à chaque étape. La géométrie n'est pas de qualité égale (D1 55,2 contre 63,2~dB). Médianes de 20 répétitions.}\label{fig:tristg}
+\end{figure}
+
+\subsection{Où va l'énergie ?}
+Mesurée par étape sur Redandblack~1550, la part de la couleur dans l'énergie ne suit pas sa part dans les bits (figures~\ref{fig:stg}, \ref{fig:stv}, \ref{fig:drc} et~\ref{fig:col}, tableaux~\ref{tab:vstages} et~\ref{tab:stages}). Pour G-PCC, la couleur pèse \pc{75} de l'énergie à r03 (\pc{75} à \pc{78} de r01 à r06) pour \pc{16} des bits ; un profil attribue \pc{52} des échantillons à la recoloration des points, cohérent avec le plan factoriel (le coût suit le nombre de points, non le QP). Pour V-PCC, le codage vidéo représente \pc{63,5} de l'énergie à r3 (\pc{61,5} à r1, \pc{68,0} à r5) ; segmentation et patchs restent à 157~J (démarrage compris).
+
+\textbf{Méthode.} L'énergie est lue pendant l'encodage de Redandblack 1550 (un c\oe ur, gouverneur \code{performance}) par un échantillonneur qui lit le compteur RAPL toutes les 20~ms sur un autre c\oe ur ; chaque ligne du journal de l'encodeur est horodatée à sa sortie, et l'énergie d'une étape est la variation du compteur entre ses bornes, nette du repos de 3,57~W. Les valeurs sont des médianes de 5 répétitions pour V-PCC et de 20 pour G-PCC et Draco. Une première série plaçait trop tard le début de la préparation de la texture (le transfert de couleur et le remplissage, environ 1,8~s, étaient comptés dans la vidéo de géométrie) ; toutes les valeurs données ici sont celles de la série corrigée.
+
+\textbf{V-PCC.} Au point r3 (tableau~\ref{tab:vstages}), le codage vidéo (occupation, géométrie, texture) représente \pc{63,5} de l'énergie (321,5~J sur 506,0~J) et \pc{62} du temps ; la segmentation et la construction des patchs, près d'un tiers (157,4~J, \pc{31}) ; la préparation de la texture, \pc{4}. La vidéo de géométrie coûte 1,22 fois la vidéo de texture en énergie (173,8 contre 142,1~J), 1,14 fois en durée et 1,07 fois en puissance, alors que les deux vidéos comptent le même nombre d'images (2 images de 1280\,$\times$\,1344) : l'écart vient d'un codage de la géométrie un peu plus lent, dont la cause n'est pas analysée. La puissance nette reste entre 9 et 13~W selon les étapes, donc la part d'énergie d'une étape suit sa part de temps, ce qui est cohérent avec $E=P\,t$. Contrôles : l'encodage dure 44,0~s avec l'échantillonneur contre 43,2~s en campagne (+\pc{1,8}), et l'énergie totale est à environ \pc{1,4} de celle de la campagne au même point ; l'écart interquartile du total vaut \pc{0,4} de la médiane à r3.
+\begin{table}[H]
+\centering\footnotesize
+\caption{V-PCC All-Intra, Redandblack 1550, r3 : temps et énergie par étape}\label{tab:vstages}
+\begin{tabularx}{\columnwidth}{@{}Y r r r@{}}
+\toprule
+Étape & Temps (s) & Énergie (J) & Part de l'énergie \\
+\midrule
+Démarrage & 0,07 & 0,8 & \pc{0} \\
+Calcul des normales & 5,12 & 46,4 & \pc{9} \\
+Segmentation et raffinement & 7,33 & 87,5 & \pc{17} \\
+Patchs et emballage & 1,80 & 22,7 & \pc{4} \\
+Vidéo d'occupation & 0,46 & 5,6 & \pc{1} \\
+Vidéo de géométrie & 14,27 & 173,8 & \pc{34} \\
+Préparation de la texture & 1,76 & 20,0 & \pc{4} \\
+Vidéo de texture & 12,50 & 142,1 & \pc{28} \\
+Post-traitement et écriture & 0,69 & 7,0 & \pc{1} \\
+\midrule
+Total & 43,99 & 506,0 & \pc{100} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Draco (par différence).} Le journal de Draco n'a pas d'étapes : l'énergie de la couleur est la différence entre l'encodage du nuage complet et celui du même nuage sans couleur, aux mêmes réglages (\code{-qp}~9, \code{-cl}~7, 20 répétitions chacun ; le nuage sans couleur est un fichier PLY écrit avec les mêmes points). La couleur représente \pc{87} des octets (1\,218\,754 sur 1\,403\,681) mais \pc{63} de l'énergie (2,74~J sur 4,4~J) et \pc{63} du temps ; les positions, \pc{13} des octets, \pc{37} de l'énergie (1,6~J, dont le démarrage et la lecture du fichier). Un profil de l'encodeur ne montre pas d'étape couleur séparée : \pc{58} des échantillons tombent dans un seul encodeur par arbre kd multidimensionnel et \pc{9} dans celui des attributs, qui traitent positions et attributs ensemble ; la lecture du fichier ne pèse que \pc{3}. Pour G-PCC, le profil du processus entier attribue \pc{52} des échantillons à la recoloration (\pc{74} de la fenêtre de l'étape couleur) (figure~\ref{fig:perf}). Limites : un seul contenu et un seul point, et l'attribution repose sur les noms de fonctions.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_draco_etapes.png}
+\caption{Draco, Redandblack 1550 (\code{-qp}~9) : (a)~énergie par composante (positions et part ajoutée par la couleur, différence des médianes) ; (b)~part des octets et de l'énergie de chaque composante. Médianes de 20 répétitions.}\label{fig:drc}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_perf_profils.png}
+\caption{Profils du processus entier, un c\oe ur, Redandblack 1550 : (a)~G-PCC octree r03 (la recoloration pèse \pc{52} des échantillons) ; (b)~Draco \code{-qp}~9, \code{-cl}~7 (positions et couleur dans un même arbre kd).}\label{fig:perf}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_stage_gpcc.png}
+\caption{G-PCC (octree et RAHT), Redandblack 1550, r03 : (a)~énergie nette d'encodage par étape (démarrage et lecture 2,0~J, géométrie 1,1~J, couleur 9,4~J, total 12,6~J en 0,98~s) ; (b)~part des bits et de l'énergie de la géométrie et de la couleur.}\label{fig:stg}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_stage_vpcc.png}
+\caption{V-PCC All-Intra, Redandblack 1550, r3 : (a)~énergie par groupe d'étapes, configuration CTC (505~J, 43,3~s) et profondeur de partition réduite de 4 à 2 (333~J, 28,1~s) ; (b)~part de l'énergie et part du temps par étape.}\label{fig:stv}
+\end{figure}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Part de la couleur dans le flux et dans l'énergie}\label{tab:stages}
+\begin{tabularx}{\columnwidth}{@{}l c c Y@{}}
+\toprule
+Codec & Bits & Énergie & Ce qui est compté \\
+\midrule
+G-PCC (r03) & \pc{16} & \pc{75} & étape couleur \\
+Draco (qp 9) & \pc{87} & \pc{63} & avec moins sans couleur \\
+V-PCC (r3) & \pc{62} & \pc{28} & vidéo de texture \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize Un contenu, un point par codec ; découpages non strictement comparables.
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_colour_share.png}
+\caption{Part de la couleur dans les bits et dans l'énergie d'encodage.}\label{fig:col}
+\end{figure}
+
+%====================================================================
+\section{Analyse multiobjectif et cartographie des préférences}\label{sec:multi}
+La figure~\ref{fig:map} place, pour chaque contenu et codec, les bits et l'énergie relatifs à G-PCC à D1 égal : G-PCC est le point $(1,1)$. V-PCC se trouve à énergie élevée (bits faibles sur les corps, mais pas sur les scans), Draco à énergie faible et bits élevés ; aucun point n'est dominant, c'est-à-dire sous $(1,1)$ sur les deux axes. Le tableau~\ref{tab:usage} traduit ces résultats par usage. Deux pistes, à l'état d'hypothèses : le coût fixe de V-PCC (environ 316~J) est amorti sur les nuages denses et les séquences, et pénalisant sur de petits nuages ; plafonner la fréquence à 2,0~GHz est un levier de plateforme au moins aussi important que les options de codage, que seule la profondeur de partition de V-PCC (environ $-\pc{35}$, un seul contenu) approche.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{tradeoff_map.png}
+\caption{Bits en fonction de l'énergie d'encodage relativement à G-PCC à D1 égal, un point par contenu et par codec (G-PCC est le point $(1,1)$) ; axes logarithmiques. Étoiles : séquences dynamiques.}\label{fig:map}
+\end{figure}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Carte des préférences par usage (conditions mesurées)}\label{tab:usage}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}Y@{}}
+\toprule
+Usage & Ce que montrent les mesures \\
+\midrule
+Diffusion (un encodage, nombreux décodages) & V-PCC Random-Access : \x{0,147} les bits de G-PCC, \x{47} l'énergie d'encodage ; décodage inchangé. \\
+Encodage sur batterie ou temps réel & Draco : \x{0,40} l'énergie de G-PCC, \x{79} en bits (dynamique). \\
+Scans épars, haute qualité & V-PCC : \x{1,31} à \x{2,03} les bits de G-PCC (scans 10 bits). \\
+Scans épars, basse qualité & V-PCC : \x{0,75} les bits de G-PCC (scans 10 bits). \\
+Réglage de G-PCC & échelle de position d'après la cible D1 ; QP de couleur d'après Y et le débit (sans effet sur l'énergie). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%====================================================================
+\section{Résultats négatifs, limites et menaces à la validité}\label{sec:limits}
+\subsection{Résultats négatifs}
+(i)~Aucun gain d'énergie à qualité égale en découplant les paramètres, pour G-PCC comme pour V-PCC. (ii)~Le nombre de threads ne change pas l'énergie (\x{1,03}). (iii)~Le niveau \code{-cl} de Draco change l'énergie (\x{2,4}) sans changer la qualité. (iv)~Le lien entre mouvement et gain temporel n'est pas démontré ($|\rho|=0{,}8$, $p=0{,}20$, quatre séquences). (v)~Aucun codec ne bat G-PCC à la fois en bits et en énergie.
+
+\subsection{Limites}
+\begin{itemize}
+\item \textbf{Une plateforme} (i5-1135G7, un c\oe ur) : rapports entre codecs et palier de fréquence non démontrés ailleurs. RAPL, non validé par wattmètre, ne couvre ni écran, ni ventilateurs, ni mémoire vive : les comparaisons relatives valent, pas l'énergie absolue d'un appareil.
+\item \textbf{Effectifs faibles} (4 corps 8i, 2 Owlii, 5 scans), une image par contenu statique, sans test de significativité.
+\item \textbf{Un seul contenu} pour les options internes, l'énergie par étape et les plans factoriels (trois niveaux par paramètre, trois répétitions pour V-PCC). Le gouverneur \code{powersave} a été signalé pendant les campagnes factorielles ; l'énergie de la cellule (1/2\,;\,40), 12,08~J, est à \pc{1} de celle de la campagne au même point.
+\item \textbf{V-PCC sur les scans} : versions 10~bits seulement.
+\item \textbf{Dynamique} : G-PCC et Draco sans prédiction temporelle (les rapports mêlent codec et prédiction) ; V-PCC à trois points sur cinq, avec deux répétitions au plus en Random-Access et une seule exécution en All-Intra et en Low-Delay.
+\item \textbf{Métrique} : les rapports dépendent de la métrique (D1, D2 ou Y) ; l'avantage de V-PCC en bits est propre à D1 et à la couleur, et se réduit ou s'inverse en D2 sur les scans.
+\item \textbf{Qualité} en PSNR uniquement, sans contrôle visuel ; mécanismes (recoloration, coût fixe) établis par profil et corrélation, non par expérience isolée.
+\end{itemize}
+
+\subsection{Démontré et non démontré}
+\emph{Démontré} (dans nos conditions) : identité énergie~=~puissance~$\times$~temps ; absence de codec dominant ; énergie de G-PCC gouvernée par l'échelle de position ; énergie de V-PCC partagée entre les deux QP ; gain de la fréquence plafonnée à 2,0~GHz parmi les plafonds testés. \emph{Non démontré} : généralisation à d'autres processeurs, énergie absolue, mécanisme du palier de puissance (constat mesuré, mécanisme matériel inconnu), cause de l'écart de Draco sur les scans natifs, effet du mouvement sur le gain temporel, effet du parallélisme (V-PCC n'a utilisé qu'un c\oe ur quel que soit le réglage de threads), cause exacte du coût fixe de V-PCC. Sur Redandblack (r3, All-Intra, un c\oe ur), un essai chronométré répartit 49,3~s en segmentation et patchs \pc{31}, vidéo de la géométrie \pc{37} et vidéo de la texture \pc{30}, compatible avec un coût fixe sans le démontrer (un seul essai ; l'horodatage a ralenti l'encodeur, 49,3~s contre 43,4~s). L'avantage plus fort de V-PCC sur Owlii que sur 8i n'est pas expliqué (densité, résolution ou contenu).
+
+%====================================================================
+\section{Recommandations reproductibles}\label{sec:reco}
+\begin{enumerate}[leftmargin=1.6em]
+\item Comparer à qualité égale, par famille de contenus, jamais en un seul chiffre global.
+\item Rapporter l'énergie nette ($E_{\text{brute}}-P_0t$) avec le repos mesuré avant et après chaque campagne.
+\item Fixer le c\oe ur, le gouverneur et la fréquence ; consigner la fréquence plafonnée, qui change l'énergie d'un facteur deux.
+\item Vérifier la somme MD5 du flux à chaque répétition et mesurer la qualité hors de la mesure d'énergie.
+\item Pour G-PCC, régler l'échelle de position sur la cible D1 et le QP de couleur sur la cible Y.
+\item En dynamique, distinguer l'effet du codec de celui de la prédiction temporelle.
+\item Publier scripts, configurations, mesures brutes et résumés, et indiquer l'origine et la licence de chaque jeu.
+\end{enumerate}
+
+%====================================================================
+\section{Conclusion}\label{sec:concl}
+\textbf{Réponses aux trois questions.} \emph{Q1}~: le meilleur compromis débit--qualité dépend du contenu et de la métrique : V-PCC domine sur les corps denses (\x{0,35} et \x{0,15} les bits de G-PCC à D1 égal), mais sur les scans il ne gagne qu'à basse qualité, et à D2 égal son avantage se réduit ou s'inverse. \emph{Q2}~: le classement ne tient pas : V-PCC paie ses bits en énergie (16 à 31 fois celle de G-PCC), Draco paie son énergie en bits (10 à 88 fois), et aucun codec ne bat G-PCC sur les deux. \emph{Q3}~: l'énergie est puissance~$\times$~temps ; elle dépend d'abord du codec (\x{25}), puis du contenu (\x{3} à \x{9}) et des options, et la fréquence du processeur est un levier de plateforme majeur.
+
+À qualité géométrique égale, aucun codec ne gagne sur toutes les grandeurs : V-PCC économise les bits, Draco l'énergie, G-PCC offre le meilleur équilibre. L'énergie d'encodage est du temps de calcul à puissance quasi constante ; au sein d'un codec, la finesse de la géométrie la gouverne (G-PCC) ou la partage avec la couleur (V-PCC), et le QP de couleur de G-PCC règle la qualité de la couleur sans changer l'énergie, au prix du débit. Ces conclusions valent pour un processeur et un c\oe ur. Prolongements utiles : plans factoriels sur d'autres contenus, variation de la précision d'occupation de V-PCC, mesure à 2,2~GHz avec les codecs, validation par wattmètre externe.
+
+\smallskip\noindent\textbf{Reproductibilité et licences.} Scripts, configurations, mesures et résumés sont dans le dépôt \code{ecopcc-bench}. Les jeux 8iVFB~\cite{deon2017} et Owlii~\cite{xu2017} sont utilisés sous leurs accords de recherche non commerciale. L'origine et la licence des cinq scans n'ont pas été vérifiées : ils ne doivent pas être redistribués.
+
+%====================================================================
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{schwarz2019} S.~Schwarz et~al., « Emerging MPEG Standards for Point Cloud Compression », \emph{IEEE J. Emerg. Sel. Topics Circuits Syst.}, vol.~9, n$^\circ$~1, p.~133--148, 2019.
+\bibitem{graziosi2020} D.~Graziosi et~al., « An overview of ongoing point cloud compression standardization activities: V-PCC and G-PCC », \emph{APSIPA Trans. Signal Inf. Process.}, vol.~9, e13, 2020.
+\bibitem{liu2019} H.~Liu, H.~Yuan, Q.~Liu, J.~Hou et J.~Liu, « A Comprehensive Study and Comparison of Core Technologies for MPEG 3D Point Cloud Compression », arXiv:1912.09674.
+\bibitem{christensen2022} A.~Christensen, D.~Lehotský, M.~Poulsen et T.~Moeslund, « Presenting a Novel Pipeline for Performance Comparison of V-PCC and G-PCC Point Cloud Compression Methods on Datasets with Varying Properties », \emph{VISAPP 2022}, p.~387--393.
+\bibitem{lascas2024} C.~Santos, L.~Tavares, E.~Costa, G.~Rehbein, G.~Corrêa et M.~Porto, « Coding Efficiency and Complexity Analysis of the Geometry-based Point Cloud Encoder », \emph{15th IEEE Latin American Symposium on Circuits and Systems (LASCAS)}, 2024.
+\bibitem{tian2017} D.~Tian, H.~Ochimizu, C.~Feng, R.~Cohen et A.~Vetro, « Geometric distortion metrics for point cloud compression », \emph{IEEE ICIP}, 2017.
+\bibitem{bjontegaard2001} G.~Bjøntegaard, « Calculation of average PSNR differences between RD-curves », ITU-T SG16 Q.6, VCEG-M33, 2001.
+\bibitem{khan2018} K.~N. Khan, M.~Hirki, T.~Niemi, J.~K. Nurminen et Z.~Ou, « RAPL in Action: Experiences in Using RAPL for Power Measurements », \emph{ACM Trans. Model. Perform. Eval. Comput. Syst.}, vol.~3, n$^\circ$~2, 2018.
+\bibitem{deon2017} E.~d'Eon, B.~Harrison, T.~Myers et P.~A. Chou, « 8i Voxelized Full Bodies -- A Voxelized Point Cloud Dataset », ISO/IEC JTC1/SC29 WG11 m40059, 2017.
+\bibitem{xu2017} Y.~Xu, Y.~Lu et Z.~Wen, « Owlii Dynamic Human Textured Mesh Sequence Dataset », ISO/IEC JTC1/SC29/WG11 MPEG2017/M41658, 2017.
+\end{thebibliography}
+\end{document}
