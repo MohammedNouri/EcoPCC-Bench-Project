@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path.home() / "ecopcc-bench"; (ROOT / "docs").mkdir(exist_ok=True); (ROOT / "env").mkdir(exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent; (ROOT / "docs").mkdir(exist_ok=True); (ROOT / "env").mkdir(exist_ok=True)
 def sh(cmd):
     try: return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=60, cwd=ROOT).stdout.strip()
     except Exception as e: return "indisponible (%s)" % e

@@ -7,7 +7,7 @@ import pandas as pd
 sys.path.insert(0, str(Path.home() / "ecopcc-bench/src"))
 import plot_results2 as P
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 REF = float(sys.argv[1]) if len(sys.argv) > 1 else 3.57
 STATIC = ["results", "results_ext", "results_draco", "results_soldier", "results_owlii", "results_rb"]
 HUM = ["longdress_1300", "loot_1200", "soldier_0690", "redandblack_1550", "basketball_11", "dancer_11"]

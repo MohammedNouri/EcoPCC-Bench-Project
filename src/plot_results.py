@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 COL = {"gpcc": "tab:blue", "vpcc": "tab:red"}
 LAB = {"gpcc": "G-PCC (TMC13, octree+RAHT)", "vpcc": "V-PCC (TMC2, All-Intra)"}
 QUAL = {"D1": "D1 PSNR (dB)", "D2": "D2 PSNR (dB)", "Y": "Y PSNR (dB)"}

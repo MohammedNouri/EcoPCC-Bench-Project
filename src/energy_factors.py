@@ -3,7 +3,7 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
-ROOT = Path.home() / "ecopcc-bench"; REF = 3.57
+ROOT = Path(__file__).resolve().parent.parent; REF = 3.57
 pd.set_option("display.width", 250); pd.set_option("display.max_rows", 300)
 gm = lambda x: float(np.exp(np.log(x[x > 0]).mean()))
 def ols(X, y):

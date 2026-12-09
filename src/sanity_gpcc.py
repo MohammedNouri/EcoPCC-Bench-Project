@@ -3,7 +3,7 @@
 import csv, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 TMC3, PCERR = ROOT / "build/tmc3", ROOT / "build/pc_error"
 CFG = ROOT / "configs/gpcc/ctc/octree-raht/lossy-geom-lossy-attrs"
 SEQ = "shiva_00035_vox12"

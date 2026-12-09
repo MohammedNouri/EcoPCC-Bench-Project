@@ -9,7 +9,7 @@ import plot_results2 as P
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path.home() / "ecopcc-bench"; FIG = ROOT / "results_all/final/figures"; FIG.mkdir(parents=True, exist_ok=True); REF = 3.57
+ROOT = Path(__file__).resolve().parent.parent; FIG = ROOT / "results_all/final/figures"; FIG.mkdir(parents=True, exist_ok=True); REF = 3.57
 S = pd.read_csv(ROOT / "results_all/processed/summary_static.csv"); D = pd.read_csv(ROOT / "results_all/processed/summary_dyn.csv")
 LS = pd.read_csv(ROOT / "results_all/final/levels_static.csv"); LD = pd.read_csv(ROOT / "results_all/final/levels_dyn.csv")
 P.COL.update({"vpcc_ai": "tab:orange", "vpcc_ra": "tab:red", "vpcc_ld": "tab:purple"}); P.MK.update({"vpcc_ai": "v", "vpcc_ra": "s", "vpcc_ld": "D"})

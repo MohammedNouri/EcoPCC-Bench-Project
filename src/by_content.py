@@ -1,6 +1,6 @@
 """Cree data/by_content/<contenu>/ avec des liens vers le nuage et ses normales (rien n'est deplace)."""
 import glob, os, yaml
-ROOT = os.path.expanduser("~/ecopcc-bench")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data/by_content")
 seen = {}
 for f in sorted(glob.glob(os.path.join(ROOT, "configs/experiments*.yaml"))):

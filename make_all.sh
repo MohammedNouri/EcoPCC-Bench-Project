@@ -1,6 +1,6 @@
 #!/bin/bash
 # Refait tous les tableaux et figures a partir des mesures (results*/raw)
-cd ~/ecopcc-bench && source .venv/bin/activate
+cd "$(dirname "$0")"; [ -f .venv/bin/activate ] && source .venv/bin/activate
 python3 src/review_all.py 3.57 | tee results_all/review.txt
 python3 src/final_analysis.py | tee results_all/final_analysis.txt
 python3 src/energy_factors.py | tee results_all/energy_factors.txt

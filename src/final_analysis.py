@@ -9,7 +9,7 @@ import plot_results2 as P
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path.home() / "ecopcc-bench"; OUT = ROOT / "results_all/final"; OUT.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "results_all/final"; OUT.mkdir(parents=True, exist_ok=True)
 S = pd.read_csv(ROOT / "results_all/processed/summary_static.csv")
 D = pd.read_csv(ROOT / "results_all/processed/summary_dyn.csv")
 FAM = {**{c: "8i (4 corps, 10 bits)" for c in ["longdress_1300", "loot_1200", "soldier_0690", "redandblack_1550"]},

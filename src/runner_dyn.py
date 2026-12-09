@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import runner as R
 

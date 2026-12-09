@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 TMC2 = ROOT / "third_party/mpeg-pcc-tmc2"
 RAPL = Path("/sys/class/powercap/intel-rapl:0")

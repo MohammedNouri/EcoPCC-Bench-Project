@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path.home() / "ecopcc-bench"
+ROOT = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--idle", type=float, required=True, help="puissance de repos commune (W)")
 ap.add_argument("--results", default="results")
